@@ -1,0 +1,17 @@
+# Bygget SCORM-pakke (lages med: python scripts/pakk-scorm.py)
+dist/
+
+# Lokale Claude Code-innstillinger
+.claude/settings.local.json
+
+# Windows / Google Drive / Office
+desktop.ini
+Thumbs.db
+~$*
+*.tmp
+.tmp.drivedownload/
+.tmp.driveupload/
+
+# Python
+__pycache__/
+*.pyc
