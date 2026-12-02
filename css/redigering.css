@@ -1,0 +1,260 @@
+/*
+ * redigering.css — tekstboksene og redigeringspanelet (js/redigering.js).
+ * Fargene er tokenene i app.css, så lys og mørk modus følger kurset.
+ * Panelet står nede til høyre, så det ikke dekker utviklerpanelet nede til venstre.
+ */
+
+/* ───────────── Lasting ───────────── */
+
+/* Standardtekstene skjules et øyeblikk mens tekstene hentes fra Google Sheets */
+html.tekster-laster #app [data-tekst] { visibility: hidden; }
+
+/* ───────────── Redigeringsmodus: siden ───────────── */
+
+/* Skannesonen følger ikke med når siden rulles. Med tekstboksene kan den bli høyere enn vinduet */
+html.redigeringsmodus .sone { position: static; }
+
+/* Plass under innholdet, så panelet ikke dekker knappene nederst (også i hovedmenyen) */
+html.har-red-panel #app.scene { padding-bottom: 96px; }
+html.redigeringsmodus #app.scene { padding-bottom: 240px; }
+
+/* Tekst som bare vises i redigeringsmodus (tittel på kortet, overskrift for skjermleseren) */
+.red-ekstra {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 10px 12px; border-radius: var(--r-s);
+  background: var(--sone); border: 1px dashed var(--linje-sterk);
+}
+.red-ekstra-etikett {
+  font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--blekk-2);
+}
+.red-ekstra p { font-size: 1rem; }
+
+.red-hjelp { font-size: .8125rem; color: var(--blekk-2); }
+
+/* Kontrollspørsmålet: alternativene er tekstbokser, ikke radioknapper */
+.red-svar { list-style: none; }
+.red-svar .svar { cursor: default; }
+.red-svar .svar:hover { border-color: var(--linje-sterk); }
+.red-svar .svar[data-resultat="riktig"] { border-color: var(--ok); background: var(--ok-myk); }
+.red-svar .svar[data-resultat="riktig"] .svar-markor { border-color: var(--ok); }
+.red-svar .svar[data-resultat="riktig"] .svar-markor::after { background: var(--ok); }
+.red-svar .svar-status { flex: none; color: var(--ok); }
+.red-forklaring { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+
+/* ───────────── Tekstboksene (Quill) ───────────── */
+
+.tekstboks-redigerer {
+  display: block;
+  position: relative;
+  min-width: 0;
+  flex: 1 1 auto;        /* fyller raden i flexbokser (tips, historie, svaralternativ, gruppetittel) */
+  text-transform: none;  /* merkelappene skrives med store bokstaver i kurset, men lagres som de er */
+  letter-spacing: normal;
+}
+.eyebrow.tekstboks-redigerer { font-size: 1rem; }
+
+.tekstboks-redigerer .ql-container.ql-snow {
+  height: auto;
+  font: inherit;
+  color: inherit;
+  border: 1px dashed var(--aksent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mint) 10%, transparent);
+}
+.tekstboks-redigerer:hover .ql-container.ql-snow { background: color-mix(in srgb, var(--mint) 18%, transparent); }
+.tekstboks-redigerer.aktiv .ql-container.ql-snow {
+  border-style: solid;
+  background: color-mix(in srgb, var(--mint) 22%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--aksent) 35%, transparent);
+}
+
+.tekstboks-redigerer .ql-editor {
+  padding: 3px 7px;
+  line-height: inherit;
+  min-height: 1.6em;
+  overflow-y: visible;
+  text-align: left;
+  white-space: pre-wrap;
+}
+.tekstboks-redigerer .ql-editor strong { font-weight: 650; }
+
+/* Kursets CSS kan gjøre avsnitt om til innebygde (ingressen på smal skjerm). I boksen er hver linje en linje */
+.tekstboks-redigerer .ql-editor p { display: block; }
+.tekstboks-redigerer .ql-editor p::before { content: none; }
+.tekstboks-redigerer[data-tekst-type="avsnitt"] .ql-editor p + p { margin-top: .5em; }
+
+/* Punkter: hver linje er ett punkt */
+.tekstboks-redigerer[data-tekst-type="liste"] .ql-editor p {
+  display: list-item;
+  list-style: disc;
+  margin-left: 1.25em;
+}
+.tekstboks-redigerer[data-tekst-type="liste"] .ql-editor p + p { margin-top: 6px; }
+.tekstboks-redigerer[data-tekst-type="liste"] .ql-editor p::marker { color: var(--aksent); }
+.tekstboks-redigerer[data-tekst-type="liste"] .ql-editor.ql-blank p { list-style: none; }
+
+.tekstboks-redigerer .ql-editor.ql-blank::before {
+  left: 7px; right: 7px;
+  color: var(--blekk-2);
+  font-style: italic;
+  font-weight: 400;
+  font-size: .9375rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Verktøylinjen vises bare for boksen man skriver i */
+.tekstboks-redigerer .ql-toolbar.ql-snow { display: none; }
+.tekstboks-redigerer.aktiv .ql-toolbar.ql-snow {
+  display: block;
+  margin-top: 4px;
+  padding: 3px 4px;
+  width: max-content;
+  background: var(--flate);
+  border: 1px solid var(--linje-sterk);
+  border-radius: 6px;
+  font-family: var(--font);
+  line-height: 1;
+}
+.tekstboks-redigerer .ql-snow .ql-stroke { stroke: var(--blekk); }
+.tekstboks-redigerer .ql-snow .ql-fill { fill: var(--blekk); }
+.tekstboks-redigerer .ql-snow button:hover .ql-stroke,
+.tekstboks-redigerer .ql-snow button.ql-active .ql-stroke { stroke: var(--aksent); }
+.tekstboks-redigerer .ql-snow button:hover .ql-fill,
+.tekstboks-redigerer .ql-snow button.ql-active .ql-fill { fill: var(--aksent); }
+
+/* ───────────── Panelet ───────────── */
+
+.red-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  width: max-content;
+  max-width: min(400px, calc(100vw - 32px));
+  padding: 12px 14px;
+  background: var(--flate);
+  color: var(--blekk);
+  border: 1px solid var(--linje-sterk);
+  border-top: 3px solid var(--aksent);
+  border-radius: var(--r-m);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+  font-family: var(--font);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.red-rad { display: flex; align-items: center; gap: 10px; }
+
+.red-bryter-etikett { font-weight: 600; color: var(--blekk-2); }
+.red-rad .red-bryter-etikett:first-child { color: var(--blekk); }
+html.redigeringsmodus .red-rad .red-bryter-etikett:first-child { color: var(--blekk-2); }
+html.redigeringsmodus .red-rad .red-bryter-etikett:last-child { color: var(--aksent); }
+
+.red-bryter { position: relative; display: inline-block; width: 44px; height: 26px; flex: none; }
+.red-bryter-input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: pointer; z-index: 1;
+}
+.red-bryter-spor {
+  position: absolute; inset: 0;
+  background: var(--linje-sterk); border-radius: 13px;
+  transition: background .15s ease;
+}
+.red-bryter-spor::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .15s ease;
+}
+.red-bryter-input:checked + .red-bryter-spor { background: var(--aksent); }
+.red-bryter-input:checked + .red-bryter-spor::after { transform: translateX(18px); }
+.red-bryter-input:focus-visible + .red-bryter-spor { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.red-bryter-input:disabled { cursor: wait; }
+
+.red-verktoy { display: none; }
+html.redigeringsmodus .red-verktoy { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+
+.red-navn { display: flex; align-items: center; gap: 8px; }
+.red-navn span { flex: none; font-weight: 600; }
+.red-navn input {
+  flex: 1; min-width: 0; padding: 7px 9px;
+  background: var(--bunn); color: var(--blekk);
+  border: 1px solid var(--linje-sterk); border-radius: var(--r-s);
+  font: inherit;
+}
+
+.red-valgt { font-size: .75rem; color: var(--blekk-2); font-family: var(--mono); overflow-wrap: anywhere; }
+.red-valgt:empty { display: none; }
+
+.red-knapper { display: flex; gap: 8px; justify-content: flex-end; }
+
+.red-knapp {
+  min-height: 36px; padding: 0 14px;
+  background: var(--flate); color: var(--blekk);
+  border: 1px solid var(--linje-sterk); border-radius: 999px;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.red-knapp:hover:not(:disabled) { border-color: var(--aksent); color: var(--aksent); }
+.red-knapp:disabled { opacity: .45; cursor: default; }
+.red-knapp:focus-visible,
+.red-navn input:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+
+.red-lagre { background: var(--aksent); border-color: var(--aksent); color: var(--aksent-tekst); }
+.red-lagre:hover:not(:disabled) { background: var(--aksent-sterk); border-color: var(--aksent-sterk); color: var(--aksent-tekst); }
+
+.red-status:empty { display: none; }
+.red-status { margin-top: 8px; padding: 6px 9px; border-radius: var(--r-s); background: var(--sone); }
+.red-status.status-ulagret { background: var(--obs-myk); color: var(--blekk); }
+.red-status.status-ok { background: var(--ok-myk); color: var(--blekk); }
+.red-status.status-advarsel { background: var(--obs-myk); color: var(--blekk); }
+.red-status.status-feil { background: var(--feil-myk); color: var(--blekk); }
+
+/* ───────────── Historikk ───────────── */
+
+.red-historikk-overlay {
+  position: fixed; inset: 0; z-index: 70;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 24px 16px;
+  background: rgba(8, 20, 22, .6);
+  font-family: var(--font);
+}
+
+.red-historikk-dialog {
+  width: 100%; max-width: 640px; max-height: min(85vh, 760px);
+  display: flex; flex-direction: column;
+  background: var(--flate); color: var(--blekk);
+  border: 1px solid var(--linje-sterk); border-top: 3px solid var(--aksent);
+  border-radius: var(--r-m);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+}
+
+.red-historikk-topp {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px 4px;
+}
+.red-historikk-topp h2 { font-size: 1.125rem; }
+
+.red-historikk-id {
+  padding: 0 18px 10px;
+  font-size: .75rem; font-family: var(--mono); color: var(--blekk-2);
+  border-bottom: 1px solid var(--linje);
+}
+
+.red-historikk-liste {
+  padding: 12px 18px 18px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  font-size: .9375rem; line-height: 1.5;
+}
+
+.red-versjon { border: 1px solid var(--linje); border-radius: var(--r-s); padding: 10px 12px; background: var(--bunn); }
+.red-versjon-topp {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 6px; font-size: .8125rem; font-weight: 700; color: var(--aksent);
+}
+.red-versjon-innhold p + p { margin-top: 6px; }
+.red-versjon-innhold ul { padding-left: 20px; margin: 0; }
+
+@media print {
+  .red-panel, .red-historikk-overlay { display: none !important; }
+}

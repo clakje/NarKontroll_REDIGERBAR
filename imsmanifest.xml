@@ -26,8 +26,11 @@
       <!-- FILER:START -->
       <file href="index.html"/>
       <file href="css/app.css"/>
+      <file href="css/redigering.css"/>
       <file href="js/app.js"/>
+      <file href="js/redigering.js"/>
       <file href="js/scorm.js"/>
+      <file href="js/tekster-data.js"/>
       <file href="js/vendor/qrcode.js"/>
       <file href="content/koder.js"/>
       <file href="content/kurs.js"/>

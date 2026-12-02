@@ -22,6 +22,11 @@
   var OBLIGATORISKE = MODULER.filter(function (m) { return !m.valgfri; });
   var SISTE_OBLIGATORISKE = MODULER.indexOf(OBLIGATORISKE[OBLIGATORISKE.length - 1]);
   var SCORM = window.SCORM;
+  // Redigerbare tekster (js/redigering.js, REDIGERING_INSTRUKS.md). Uten den viser kurset tekstene i kurs.js
+  var RED = window.NK_REDIGERING || {
+    start: function () {}, tegnet: function () {},
+    redigerer: function () { return false; }, husketRedigering: function () { return false; }
+  };
 
   var APPKNAPPER = {
     uttak:        { merke: "UTTAK til pasient",               farge: "var(--app-uttak)",    navn: "UTTAK",           under: "til pasient",            ikon: "minus" },
@@ -100,6 +105,97 @@
     return String(t || "").replace(/\*\*/g, "").replace(/\s*\[AVKLARES:[^\]]*\]/g, "").replace(/\s*\{ikon:[a-z-]+\}/g, "");
   }
 
+  /* ───────────── Redigerbare tekster ───────────── */
+
+  // Redigeringsmodus: tomme felt vises også, så fagekspertene kan fylle dem
+  function red() { return RED.redigerer(); }
+  function har(v) { return Array.isArray(v) ? v.length > 0 : !!v; }
+  function vis(v) { return red() || har(v); }
+
+  // Elementet viser teksten med denne tekst-id-en og blir en tekstboks i redigeringsmodus.
+  // tom: hjelpeteksten i en tom tekstboks. Elementet skal bare inneholde teksten
+  function tb(id, tom) {
+    return ' data-tekst="' + esc(id) + '"' + (tom ? ' data-tekst-tom="' + esc(tom) + '"' : "");
+  }
+
+  // «case-1.2»: modul-ID og stegnummer (som i adressen #case-1/2)
+  function stegId(m, s) { return modul(m).id + "." + ((s == null ? tilstand.s : s) + 1); }
+
+  // Bare i redigeringsmodus: en tekst som ikke vises på siden ellers
+  function redEkstraHtml(etikett, id, tom) {
+    return '<div class="red-ekstra"><span class="red-ekstra-etikett">' + esc(etikett) + "</span><p" + tb(id, tom) + "></p></div>";
+  }
+
+  /* Alle tekstene i kurs.js med tekst-id. js/redigering.js leser og endrer dem her, så endringene fra
+     Google Sheets havner rett i KURS, og resten av app.js viser dem som før.
+     Tekst-id-ene følger plasseringen: modul-ID, stegnummer (fra 1) og feltet, for eksempel
+     «case-1.2.tekst», «case-1.1.rad3.merknad», «case-4.4.svar2». Legges et steg eller en rad til midt i
+     en modul, flytter tekstene etter seg et hakk (se REDIGERING_INSTRUKS.md).
+     Typer: linje (med **fet**), ren (uten formatering, vises med esc), liste (punkter), avsnitt. */
+  function lagTekstregister() {
+    var reg = {};
+    function felt(id, type, obj, nokkel) {
+      reg[id] = {
+        type: type,
+        hent: function () { return obj[nokkel]; },
+        sett: function (v) { obj[nokkel] = v; }
+      };
+    }
+
+    var hm = KURS.hovedmeny = KURS.hovedmeny || {};
+    hm.deler = hm.deler || {};
+    felt("meny.tittel", "linje", hm, "tittel");
+    felt("meny.ingress", "avsnitt", hm, "ingress");
+    felt("meny.del.obligatorisk", "ren", hm.deler, "obligatorisk");
+    felt("meny.del.valgfri", "ren", hm.deler, "valgfri");
+
+    (KURS.grupper || []).forEach(function (g, gi) {
+      var p = gruppeNokkel(g, gi);
+      felt(p + ".tittel", "ren", g, "tittel");
+      felt(p + ".tekst", "ren", g, "tekst");
+      felt(p + ".listetekst", "ren", g, "listeTekst");
+    });
+
+    MODULER.forEach(function (m) {
+      felt(m.id + ".eyebrow", "ren", m, "eyebrow");
+      felt(m.id + ".tittel", "linje", m, "tittel");
+      felt(m.id + ".korttittel", "linje", m, "kortTittel");
+      felt(m.id + ".korttekst", "linje", m, "kortTekst");
+
+      m.steg.forEach(function (s, si) {
+        var p = m.id + "." + (si + 1);
+        felt(p + ".tittel", "linje", s, "tittel");
+        felt(p + ".tekst", "linje", s, "tekst");
+        felt(p + ".punkter", "liste", s, "punkter");
+        felt(p + ".tips", "linje", s, "tips");
+        (s.rekke || []).forEach(function (r, ri) {
+          felt(p + ".rad" + (ri + 1) + ".tekst", "linje", r, "tekst");
+          felt(p + ".rad" + (ri + 1) + ".merknad", "linje", r, "merknad");
+        });
+        if (s.type === "sporsmal") {
+          // Riktig svar er nummeret på alternativet, så alternativene kan skrives om uten å flytte fasiten
+          s.fasitNr = s.alternativer.indexOf(s.fasit);
+          s.alternativer.forEach(function (a, ai) { felt(p + ".svar" + (ai + 1), "linje", s.alternativer, ai); });
+          felt(p + ".forklaring", "linje", s, "forklaring");
+        }
+        var pa = s.panel;
+        if (pa && pa.type === "fakta") {
+          felt(p + ".panel.tittel", "ren", pa, "tittel");
+          (pa.rader || []).forEach(function (r, ri) {
+            felt(p + ".panel.rad" + (ri + 1) + ".etikett", "linje", r, 0);
+            felt(p + ".panel.rad" + (ri + 1) + ".verdi", "linje", r, 1);
+          });
+          felt(p + ".panel.merknad", "linje", pa, "merknad");
+        } else if (pa && pa.type === "idkort") {
+          felt(p + ".panel.tekst", "linje", pa, "tekst");
+        }
+      });
+    });
+    return reg;
+  }
+
+  function gruppeNokkel(g, gi) { return "gruppe." + (g.del || gi + 1); }
+
   function ikon(id, klasse) {
     return '<svg class="ikon' + (klasse ? " " + klasse : "") + '" aria-hidden="true"><use href="#' + id + '"/></svg>';
   }
@@ -129,10 +225,10 @@
   // Gruppene i hovedmenyen. Moduler som ikke står i noen gruppe, havner til slutt.
   function grupper() {
     var brukt = {}, liste = [];
-    (KURS.grupper || []).forEach(function (g) {
+    (KURS.grupper || []).forEach(function (g, gi) {
       var idx = g.moduler.map(modulIndeks).filter(function (i) { return i >= 0; });
       idx.forEach(function (i) { brukt[i] = true; });
-      if (idx.length) liste.push({ del: g.del, tittel: g.tittel, tekst: g.tekst, listeTekst: g.listeTekst, valgfri: !!g.valgfri, moduler: idx });
+      if (idx.length) liste.push({ nokkel: gruppeNokkel(g, gi), del: g.del, tittel: g.tittel, tekst: g.tekst, listeTekst: g.listeTekst, valgfri: !!g.valgfri, moduler: idx });
     });
     var rest = MODULER.map(function (m, i) { return i; }).filter(function (i) { return !brukt[i]; });
     if (rest.length) liste.push({ tittel: liste.length ? "Andre moduler" : "Moduler", moduler: rest });
@@ -311,8 +407,8 @@
 
   function neste() {
     if (venter) return;
-    // R2-11: «Fortsett» krever et svar, men ikke riktig svar
-    if (steg().type === "sporsmal" && sisteSvar(tilstand.m, tilstand.s) == null) return;
+    // R2-11: «Fortsett» krever et svar, men ikke riktig svar. I redigeringsmodus blar fagekspertene fritt
+    if (steg().type === "sporsmal" && sisteSvar(tilstand.m, tilstand.s) == null && !red()) return;
     if (!erSisteSteg(tilstand.m, tilstand.s)) {
       gaTil(tilstand.m, tilstand.s + 1);
       return;
@@ -343,7 +439,7 @@
   // Siden tegnes ikke på nytt, så fokus blir på radioknappen og piltastene bytter fortsatt svar.
   function velgSvar(i) {
     var st = steg(), nokkel = svarNokkel(tilstand.m, tilstand.s);
-    var svar = tilstand.svar[nokkel] || [i, st.alternativer[i] === st.fasit ? 1 : 0];
+    var svar = tilstand.svar[nokkel] || [i, i === st.fasitNr ? 1 : 0];
     if (i !== svar[0]) svar[2] = i; else svar.length = 2;
     tilstand.svar[nokkel] = svar;
     lagre();
@@ -374,6 +470,7 @@
     if (visning === "meny") {
       document.title = "Hovedmeny – NarKontroll opplæring";
       $("#app").innerHTML = menyHtml();
+      RED.tegnet($("#app"));
       if (dev) tegnDev();
       if (flyttFokus) {
         var mal = $("#meny-fremdrift-tittel") && nyligFerdig ? $("#meny-fremdrift-tittel") : $("#meny-tittel");
@@ -388,6 +485,7 @@
     document.title = ren(mod.eyebrow) + ": " + ren(mod.tittel) + " – NarKontroll opplæring";
 
     $("#app").innerHTML = veilederHtml(mod, st) + soneHtml(mod, st);
+    RED.tegnet($("#app"));
     if (dev) tegnDev();
 
     if (flyttFokus) {
@@ -414,18 +512,23 @@
     // Case: merkelappen viser allerede tittelen, så h1 skjules visuelt og raden forstørres.
     // CASE-etiketten står da som overskrift i historieboksen i stedet for i toppraden.
     // R2-9: historieboksen vises bare på steg 1. Senere står CASE-etiketten i toppraden igjen.
-    var visHistorie = tilstand.s === 0 && mod.kortTekst;
+    var visHistorie = tilstand.s === 0 && vis(mod.kortTekst);
     var caseIHistorie = knapp && visHistorie;
     h += '<div class="modul-topp' + (knapp ? " modul-topp--case" : "") + '"><div class="eyebrow-rad">';
-    if (!caseIHistorie) h += '<span class="eyebrow">' + esc(mod.eyebrow) + "</span>";
+    if (!caseIHistorie) h += '<span class="eyebrow"' + tb(mod.id + ".eyebrow", "Merkelapp") + ">" + esc(mod.eyebrow) + "</span>";
     if (knapp) h += '<span class="appmerke" style="--f:' + knapp.farge + '">' + esc(knapp.merke) + "</span>";
-    h += '</div><h1 class="modul-tittel' + (knapp ? " sr" : "") + '" id="modul-tittel">' + fmt(mod.tittel) + "</h1></div>";
+    // Case: tittelen er skjult (merkelappen viser den), men vises i redigeringsmodus
+    h += '</div><h1 class="modul-tittel' + (knapp && !red() ? " sr" : "") + '" id="modul-tittel"' + tb(mod.id + ".tittel", "Tittel") + ">" + fmt(mod.tittel) + "</h1>";
+    if (red()) h += redEkstraHtml("Tittel på kortet i hovedmenyen", mod.id + ".korttittel", "Tom: tittelen over brukes");
+    h += "</div>";
 
     if (caseIHistorie) {
-      h += '<div class="historie historie--case"><p class="historie-tittel">' + esc(mod.eyebrow) + "</p><p>" + fmt(mod.kortTekst) + "</p></div>";
+      h += '<div class="historie historie--case"><p class="historie-tittel"' + tb(mod.id + ".eyebrow") + ">" + esc(mod.eyebrow) + "</p>" +
+        "<p" + tb(mod.id + ".korttekst", "Situasjonen") + ">" + fmt(mod.kortTekst) + "</p></div>";
     } else if (visHistorie) {
-      h += '<div class="historie">' + ikon(mod.knapp ? "i-bok" : "i-info") + "<p>" + fmt(mod.kortTekst) + "</p></div>";
+      h += '<div class="historie">' + ikon(mod.knapp ? "i-bok" : "i-info") + "<p" + tb(mod.id + ".korttekst", "Kort tekst øverst på side 1. Tom: vises ikke") + ">" + fmt(mod.kortTekst) + "</p></div>";
     }
+    var sid = stegId();
 
     // Stegtelleren står øverst inne i stegkortet
     var teller = '<div class="stegteller"><span>Steg <strong>' + (tilstand.s + 1) + "</strong> av " + n + '</span><div class="stegprikker" aria-hidden="true">' + prikker + "</div></div>";
@@ -434,24 +537,31 @@
       // R2-8: case-boksen og radene til høyre sier hva som skal gjøres. Kortet har bare stegtelleren,
       // og tittelen står der for skjermleseren
       h += '<article class="stegkort stegkort--lav inn" id="steg" tabindex="-1" data-type="' + st.type + '" aria-labelledby="steg-tittel">' + teller;
-      h += '<h2 class="sr" id="steg-tittel">' + fmt(st.tittel || st.tekst) + "</h2>";
+      if (red()) {
+        h += '<div class="red-ekstra" id="steg-tittel"><span class="red-ekstra-etikett">Overskrift, leses bare av skjermleseren på dette steget</span>' +
+          "<p" + tb(sid + ".tittel", "Overskrift") + "></p></div>";
+      } else {
+        h += '<h2 class="sr" id="steg-tittel"' + tb(st.tittel ? sid + ".tittel" : sid + ".tekst") + ">" + fmt(st.tittel || st.tekst) + "</h2>";
+      }
     } else if (st.type === "sporsmal") {
       h += '<article class="stegkort inn" id="steg" tabindex="-1" data-type="' + st.type + '" aria-labelledby="steg-tittel">' + teller;
       h += '<p class="stegtype">' + ikon(t.ikon) + esc(t.etikett) + "</p>";
-      h += '<h2 class="stegtittel" id="steg-tittel">' + fmt(st.tekst) + "</h2>";
-      h += sporsmalHtml(st);
+      h += '<h2 class="stegtittel" id="steg-tittel"' + tb(sid + ".tekst", "Spørsmålet") + ">" + fmt(st.tekst) + "</h2>";
+      h += red() ? sporsmalRedHtml(st, sid) : sporsmalHtml(st);
     } else {
       h += '<article class="stegkort inn" id="steg" tabindex="-1" data-type="' + st.type + '" aria-labelledby="steg-tittel">' + teller;
       // Infosteg har ingen typeetikett («Godt å vite»). Tittelen står alene
       if (st.type !== "info") h += '<p class="stegtype">' + ikon(t.ikon) + esc(t.etikett) + "</p>";
-      if (st.tittel) {
-        h += '<h2 class="stegtittel" id="steg-tittel">' + fmt(st.tittel) + "</h2>";
-        if (st.tekst) h += '<p class="stegtekst">' + fmt(st.tekst) + "</p>";
+      // Uten tittel blir teksten overskrift. I redigeringsmodus står begge, så tittelen kan fylles inn
+      if (st.tittel || red()) {
+        h += '<h2 class="stegtittel" id="steg-tittel"' + tb(sid + ".tittel", "Overskrift. Tom: teksten under blir overskrift") + ">" + fmt(st.tittel) + "</h2>";
+        if (vis(st.tekst)) h += '<p class="stegtekst"' + tb(sid + ".tekst", "Tekst") + ">" + fmt(st.tekst) + "</p>";
       } else {
-        h += '<h2 class="stegtittel" id="steg-tittel">' + fmt(st.tekst) + "</h2>";
+        h += '<h2 class="stegtittel" id="steg-tittel"' + tb(sid + ".tekst") + ">" + fmt(st.tekst) + "</h2>";
       }
-      if (st.punkter) h += '<ul class="punkter">' + st.punkter.map(function (p) { return "<li>" + fmt(p) + "</li>"; }).join("") + "</ul>";
-      if (st.tips) h += '<p class="tips">' + ikon("i-info") + "<span>" + fmt(st.tips) + "</span></p>";
+      if (red()) h += '<div class="punkter"' + tb(sid + ".punkter", "Punkter, ett per linje") + "></div>";
+      else if (har(st.punkter)) h += '<ul class="punkter"' + tb(sid + ".punkter") + ">" + st.punkter.map(function (p) { return "<li>" + fmt(p) + "</li>"; }).join("") + "</ul>";
+      if (vis(st.tips)) h += '<p class="tips">' + ikon("i-info") + "<span" + tb(sid + ".tips", "Tips") + ">" + fmt(st.tips) + "</span></p>";
     }
     h += "</article>";
 
@@ -466,7 +576,7 @@
     var sist = erSisteSteg(tilstand.m, tilstand.s);
     var label, ikonId = "i-neste";
     // R2-11: kontrollspørsmål har «Fortsett», som virker så snart et svar er valgt
-    var deaktivert = st.type === "sporsmal" && sisteSvar(tilstand.m, tilstand.s) == null;
+    var deaktivert = st.type === "sporsmal" && sisteSvar(tilstand.m, tilstand.s) == null && !red();
 
     if (sist && erSisteModul(tilstand.m)) {
       if (kursFullfort()) { label = "Til hovedmenyen"; ikonId = "i-hjem"; }
@@ -503,8 +613,25 @@
     return h + '<div class="tilbakemelding-rot" id="tilbakemelding" role="status">' + tilbakemeldingHtml(st, valgt) + "</div>";
   }
 
+  // Redigeringsmodus: alternativene som tekstbokser (ikke radioknapper), riktig svar merket,
+  // og forklaringen som deltakeren ser etter riktig svar
+  function sporsmalRedHtml(st, sid) {
+    var h = '<ol class="svar-liste red-svar">';
+    st.alternativer.forEach(function (alt, i) {
+      var riktig = i === st.fasitNr;
+      h += '<li class="svar"' + (riktig ? ' data-resultat="riktig"' : "") + '><span class="svar-markor" aria-hidden="true"></span>' +
+        "<span" + tb(sid + ".svar" + (i + 1), "Svaralternativ") + ">" + fmt(alt) + "</span>" +
+        (riktig ? '<span class="svar-status">' + ikon("i-sjekk") + "Riktig svar</span>" : "") + "</li>";
+    });
+    h += "</ol>";
+    return h + '<div class="tilbakemelding" data-resultat="riktig">' + ikon("i-sjekk") +
+      '<div class="red-forklaring"><p><strong>Riktig.</strong> Forklaringen under vises etter riktig svar:</p>' +
+      "<p" + tb(sid + ".forklaring", "Forklaring") + ">" + fmt(st.forklaring) + "</p></div></div>" +
+      '<p class="red-hjelp">Ved feil svar står det «Ikke helt. Prøv et annet svar.» Hvilket svar som er riktig, endres i content/kurs.js.</p>';
+  }
+
   function svarResultat(st, i, valgt) {
-    return valgt !== i ? "" : st.alternativer[i] === st.fasit ? "riktig" : "feil";
+    return valgt !== i ? "" : i === st.fasitNr ? "riktig" : "feil";
   }
 
   function svarStatus(res) {
@@ -514,7 +641,7 @@
   // Forklaringene i kurs.js røper fasiten, så de vises bare ved riktig svar
   function tilbakemeldingHtml(st, valgt) {
     if (valgt == null) return "";
-    var ok = st.alternativer[valgt] === st.fasit;
+    var ok = valgt === st.fasitNr;
     return '<div class="tilbakemelding" data-resultat="' + (ok ? "riktig" : "feil") + '">' + ikon(ok ? "i-sjekk" : "i-info") +
       "<p><strong>" + (ok ? "Riktig." : "Ikke helt.") + "</strong> " + (ok ? fmt(st.forklaring || "") : "Prøv et annet svar.") + "</p></div>";
   }
@@ -531,12 +658,12 @@
   }
 
   function velgPanel(st) {
-    var p = st.panel;
+    var p = st.panel, sid = stegId();
     if (st.type === "registrer") {
-      return { etikett: "Gjør dette i appen", ikon: "i-trykk", rekke: true, html: rekkeHtml(st.rekke || []) };
+      return { etikett: "Gjør dette i appen", ikon: "i-trykk", rekke: true, html: rekkeHtml(st.rekke || [], sid) };
     }
-    if (p && p.type === "fakta") return { etikett: "Til hjelp", ikon: "i-info", html: faktaHtml(p) };
-    if (p && p.type === "idkort") return { etikett: "Kontroller ID-kortet", ikon: "i-kort", html: idkortHtml(p.idkort, { kunKort: true, tekst: p.tekst }) };
+    if (p && p.type === "fakta") return { etikett: "Til hjelp", ikon: "i-info", html: faktaHtml(p, sid + ".panel") };
+    if (p && p.type === "idkort") return { etikett: "Kontroller ID-kortet", ikon: "i-kort", html: idkortHtml(p.idkort, { kunKort: true, tekst: p.tekst, tekstId: sid + ".panel.tekst" }) };
 
     if (st.type === "skann") return qrPanel(st);
     if (st.type === "signer") return { etikett: "Tæpp ID-kortet", ikon: "i-nfc", html: idkortHtml(st.idkort, { antall: st.antall || 1, forklar: st.forklar }) };
@@ -585,17 +712,18 @@
   // Hele registreringen på én side: det deltakeren gjør i appen, i appens rekkefølge,
   // med QR-koden og mengden på raden der de trengs.
   // Rad: { tekst, kode?, mengde?, enhet?, merknad? }
-  function rekkeHtml(rekke) {
+  function rekkeHtml(rekke, sid) {
     var h = '<ol class="rekke">' + rekke.map(function (r, i) {
       var k = r.kode && KODER[r.kode];
+      var pid = sid + ".rad" + (i + 1);
       var rad = '<li class="rekke-rad"' + (k ? " data-qr" : "") + '><span class="rekke-nr" aria-hidden="true">' + (i + 1) + "</span>" +
-        '<div class="rekke-tekst"><p>' + fmt(r.tekst) + "</p>";
+        '<div class="rekke-tekst"><p' + tb(pid + ".tekst", "Det deltakeren gjør i appen") + ">" + fmt(r.tekst) + "</p>";
       if (r.kode && !k) rad += '<p class="rekke-merknad">' + ikon("i-obs") + "Koden " + esc(r.kode) + " finnes ikke i koder.js.</p>";
       if (k) rad += '<p class="rekke-navn">' + esc(k.navn) + "</p>" + kodeMetaHtml(r.kode);
       if (r.mengde != null) {
         rad += '<p class="rekke-mengde"><span class="rekke-mengde-etikett">Mengde</span><b>' + esc(tall(r.mengde)) + "</b> " + fmt(r.enhet || "") + "</p>";
       }
-      if (r.merknad) rad += '<p class="rekke-merknad">' + fmt(r.merknad) + "</p>";
+      if (vis(r.merknad)) rad += '<p class="rekke-merknad"' + tb(pid + ".merknad", "Merknad") + ">" + fmt(r.merknad) + "</p>";
       rad += "</div>";
       if (k) rad += '<div class="rekke-qr">' + qrFlateHtml(r.kode, i) + "</div>";
       return rad + "</li>";
@@ -626,7 +754,8 @@
     }
 
     if (opts.kunKort) {
-      h += '<p class="sone-tekst">' + fmt(opts.tekst || "Sjekk at navn og bilde stemmer med personen foran deg.") + "</p>";
+      h += '<p class="sone-tekst"' + (opts.tekstId ? tb(opts.tekstId, "Tekst under ID-kortet") : "") + ">" +
+        fmt(opts.tekst || (red() ? "" : "Sjekk at navn og bilde stemmer med personen foran deg.")) + "</p>";
     } else {
       // Hvor leseren sitter, forklares én gang (steget har forklar: true). Senere ligger det bak en lenke.
       var modellHtml = '<ul class="taepp-modeller">' +
@@ -678,10 +807,13 @@
     return h + '<p class="bildetekst"><span class="merkelapp">Skjematisk</span>Tekstene i appen kan avvike</p>';
   }
 
-  function faktaHtml(p) {
-    return '<div class="fakta"><p class="fakta-tittel">' + esc(p.tittel || "") + "</p><dl>" +
-      p.rader.map(function (r) { return '<div class="fakta-rad"><dt>' + fmt(r[0]) + "</dt><dd>" + fmt(r[1]) + "</dd></div>"; }).join("") +
-      "</dl>" + (p.merknad ? '<p class="fakta-merknad">' + fmt(p.merknad) + "</p>" : "") + "</div>";
+  function faktaHtml(p, pid) {
+    return '<div class="fakta"><p class="fakta-tittel"' + tb(pid + ".tittel", "Overskrift") + ">" + esc(p.tittel || "") + "</p><dl>" +
+      p.rader.map(function (r, i) {
+        var rid = pid + ".rad" + (i + 1);
+        return '<div class="fakta-rad"><dt' + tb(rid + ".etikett") + ">" + fmt(r[0]) + "</dt><dd" + tb(rid + ".verdi") + ">" + fmt(r[1]) + "</dd></div>";
+      }).join("") +
+      "</dl>" + (vis(p.merknad) ? '<p class="fakta-merknad"' + tb(pid + ".merknad", "Merknad") + ">" + fmt(p.merknad) + "</p>" : "") + "</div>";
   }
 
   function stilleHtml(ikonId, tekst) {
@@ -762,12 +894,12 @@
     grupper().forEach(function (g, gi) {
       var ferdige = g.moduler.filter(function (i) { return tilstand.ferdig[MODULER[i].id]; }).length;
       var del = g.valgfri ? "valgfri" : "obligatorisk";
-      if (del !== forrigeDel && deler[del]) h += '<h2 class="meny-del-tittel">' + esc(deler[del]) + "</h2>";
+      if (del !== forrigeDel && vis(deler[del])) h += '<h2 class="meny-del-tittel"' + tb("meny.del." + del, "Overskrift") + ">" + esc(deler[del]) + "</h2>";
       forrigeDel = del;
       h += '<section class="meny-gruppe" aria-labelledby="gruppe-' + gi + '">' +
         '<div class="gruppe-hode"><h3 class="gruppe-tittel" id="gruppe-' + gi + '"><span class="gruppe-nr" aria-hidden="true">' + esc(g.del || gi + 1) + "</span>" +
-        (g.del ? '<span class="sr">Del ' + esc(g.del) + ": </span>" : "") + esc(g.tittel) + "</h3>" +
-        (g.tekst ? '<p class="gruppe-ingress">' + esc(g.tekst) + "</p>" : "") +
+        (g.del ? '<span class="sr">Del ' + esc(g.del) + ": </span>" : "") + "<span" + tb(g.nokkel + ".tittel", "Navn på delen") + ">" + esc(g.tittel) + "</span></h3>" +
+        (vis(g.tekst) ? '<p class="gruppe-ingress"' + tb(g.nokkel + ".tekst", "Kort tekst om delen") + ">" + esc(g.tekst) + "</p>" : "") +
         '<p class="gruppe-teller"' + (ferdige === g.moduler.length ? " data-ferdig" : "") + ">" + ferdige + " av " + g.moduler.length + '<span class="gruppe-teller-ord"> fullført</span></p></div>' +
         '<ol class="kortgrid">' + g.moduler.map(modulkortHtml).join("") + "</ol></section>";
     });
@@ -779,8 +911,9 @@
   function menyHodeHtml() {
     var hm = KURS.hovedmeny || {};
     var avsnitt = [].concat(hm.ingress || []);
-    return '<div class="meny-hode"><div class="meny-tittelrad"><h1 class="meny-tittel" id="meny-tittel" tabindex="-1">' + fmt(hm.tittel || KURS.tittel) + "</h1></div>" +
-      (avsnitt.length ? '<div class="meny-ingress">' + avsnitt.map(function (p) { return "<p>" + fmt(p) + "</p>"; }).join("") + "</div>" : "") + "</div>";
+    return '<div class="meny-hode"><div class="meny-tittelrad"><h1 class="meny-tittel" id="meny-tittel" tabindex="-1"' + tb("meny.tittel", "Tittel") + ">" + fmt(hm.tittel || KURS.tittel) + "</h1></div>" +
+      (vis(avsnitt) ? '<div class="meny-ingress"' + tb("meny.ingress", "Ingress, ett avsnitt per linje") + ">" + avsnitt.map(function (p) { return "<p>" + fmt(p) + "</p>"; }).join("") + "</div>" : "") +
+      (red() ? '<p class="red-hjelp">Titlene på kortene endrer du inne i hver modul (øverst på første side).</p>' : "") + "</div>";
   }
 
   function utformingsvalgHtml() {
@@ -902,12 +1035,14 @@
   function listegruppeHtml(g, gi) {
     var ferdige = g.moduler.filter(function (i) { return tilstand.ferdig[MODULER[i].id]; }).length;
     var nummerert = g.moduler.some(function (i) { return caseNr(MODULER[i]); });
+    // listeTekst gjelder bare i listevisningen. Uten den brukes samme tekst som i kortvisningen
     var tekst = g.listeTekst || g.tekst;
+    var tekstId = g.nokkel + (g.listeTekst ? ".listetekst" : ".tekst");
     return '<section class="listegruppe"' + (g.valgfri ? " data-valgfri" : "") + ' aria-labelledby="gruppe-' + gi + '">' +
       '<div class="listegruppe-hode"><span class="gruppe-nr" aria-hidden="true">' + esc(g.del || gi + 1) + "</span>" +
-      '<h3 class="listegruppe-tittel" id="gruppe-' + gi + '">' + (g.del ? '<span class="sr">Del ' + esc(g.del) + ": </span>" : "") + esc(g.tittel) + "</h3>" +
+      '<h3 class="listegruppe-tittel" id="gruppe-' + gi + '">' + (g.del ? '<span class="sr">Del ' + esc(g.del) + ": </span>" : "") + "<span" + tb(g.nokkel + ".tittel", "Navn på delen") + ">" + esc(g.tittel) + "</span></h3>" +
       (g.valgfri ? "" : '<p class="gruppe-teller"' + (ferdige === g.moduler.length ? " data-ferdig" : "") + ">" + ferdige + " av " + g.moduler.length + " fullført</p>") +
-      (tekst ? '<p class="listegruppe-ingress">' + esc(tekst) + "</p>" : "") + "</div>" +
+      (vis(tekst) ? '<p class="listegruppe-ingress"' + tb(tekstId, "Kort tekst om delen") + ">" + esc(tekst) + "</p>" : "") + "</div>" +
       '<ol class="modulliste"' + (nummerert ? " data-nummerert" : "") + ">" + g.moduler.map(modulradHtml).join("") + "</ol></section>";
   }
 
@@ -1014,7 +1149,7 @@
             '<p class="rute-tekst">' + fmt(r.tekst) + "</p>" + (r.merknad ? '<p class="rute-merknad">' + fmt(r.merknad) + "</p>" : "") });
         });
       } else if (st.type === "sporsmal") {
-        fasit.push("Steg " + (++nr) + ": " + esc(st.fasit) + ".");
+        fasit.push("Steg " + (++nr) + ": " + fmt(st.alternativer[st.fasitNr]) + ".");
         deler.push({ nr: nr, etikett: "Snakk sammen", type: st.type, innhold:
           '<p class="rute-tekst"><strong>' + fmt(st.tekst) + "</strong></p>" +
           '<ul class="rute-svar">' + st.alternativer.map(function (a) { return "<li>" + fmt(a) + "</li>"; }).join("") + "</ul>" });
@@ -1073,7 +1208,7 @@
   }
 
   function arkPunkter(punkter) {
-    return punkter ? '<ul class="ark-punkter">' + punkter.map(function (p) { return "<li>" + fmt(p) + "</li>"; }).join("") + "</ul>" : "";
+    return har(punkter) ? '<ul class="ark-punkter">' + punkter.map(function (p) { return "<li>" + fmt(p) + "</li>"; }).join("") + "</ul>" : "";
   }
 
   // Tegningen i ruta: QR-koden, appknappen som skal trykkes, ID-kortet, eller en telefon med et ikon for handlingen
@@ -1401,6 +1536,14 @@
   SCORM.start();
   hent();
 
+  // Tekstene fra Google Sheets (redigeringsversjonen) eller tekster-data.js (SCORM-pakken) legges inn i KURS
+  // før kurset tegnes. Redigeringen tegner siden på nytt når tekstene er hentet og når modusen skiftes
+  RED.start({
+    register: lagTekstregister(),
+    tegn: function () { tegn(false); },
+    side: function () { return visning === "meny" ? "meny" : modul().id + "/" + (tilstand.s + 1); }
+  });
+
   var sok = new URLSearchParams(location.search);
   var lagretDev = null;
   try { lagretDev = sessionStorage.getItem("nk-dev"); } catch (e) { /* ignorer */ }
@@ -1419,5 +1562,6 @@
   // Den vises også når Windows har slått av animasjoner (redusert bevegelse). Det er vanlig på
   // jobb-PC-er og i Arbeidsflate, og fagekspertene vil ha filmen der (H-01). Den er kort, uten blink,
   // og kan hoppes over.
-  if (sok.get("intro") === "1" || (!dev && sok.get("intro") !== "0")) visIntro();
+  // Fagekspertene som redigerer, slipper filmen hver gang siden lastes
+  if (sok.get("intro") === "1" || (!dev && sok.get("intro") !== "0" && !RED.husketRedigering())) visIntro();
 })();

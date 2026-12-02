@@ -17,7 +17,8 @@ i appen, med kodene som skal skannes. Se `Losningsforslag.md` del 4 for idé og 
 | Slå av utviklermodus | `index.html?dev=0` |
 | Introfilm | Spilles når kurset åpnes, og går rett over i hovedmenyen. `?intro=0` hopper over, `?intro=1` viser den også i utviklermodus |
 | Gå rett til et steg | `index.html#case-1/3` (modul-ID / stegnummer). `index.html#meny` åpner hovedmenyen |
-| Lag SCORM-pakken | `python scripts/pakk-scorm.py` gir `dist/NarKontroll-KonseptA-scorm12.zip` |
+| Redigere tekstene | Bryteren **Redigeringsmodus** nede til høyre. Tekstene lagres i Google Sheets. Se `REDIGERING_INSTRUKS.md` |
+| Lag SCORM-pakken | `python scripts/pakk-scorm.py` henter tekstene fra Google Sheets og gir `dist/NarKontroll-KonseptA-scorm12.zip`. `--uten-ark` bruker bare `kurs.js` |
 
 ## Filer
 
@@ -25,14 +26,19 @@ i appen, med kodene som skal skannes. Se `Losningsforslag.md` del 4 for idé og 
 index.html            startfil, ikonsett og logomerke (inline SVG)
 imsmanifest.xml       SCORM 1.2. Fillisten oppdateres av pakkeskriptet
 css/app.css           tokens (lys og mørk), layout, skannesone, utskrift
+css/redigering.css    tekstboksene og redigeringspanelet
 js/scorm.js           felles SCORM 1.2-wrapper med lokal testmodus
+js/redigering.js      redigerbare tekster: henter og lagrer i Google Sheets (REDIGERING_INSTRUKS.md)
+js/tekster-data.js    null her. I SCORM-pakken: tekstene fra arket, bakt inn
+js/vendor/quill.js    teksteditor (Quill 2.0.3), bare i redigeringsmodus
 js/app.js             konseptets logikk
 js/vendor/qrcode.js   QR-generator (Kazuhiko Arase, MIT), lagt lokalt
 content/kurs.js       moduler, steg og gruppene i hovedmenyen (felles innholdsmodell)
 content/koder.js      koderegister: testkodene fra Opplæringsmodus (QR for rom, EAN-13 for legemidler) og startbeholdning
 content/skjermer.js   register over skjermbilder. Tomt: kurset viser ikke bilder av appen (G-04)
 assets/               logo, ikon for Opplæringsmodus, skjermbilder og introfilm (video/introfilm.mp4)
-scripts/pakk-scorm.py lager zip-filen
+scripts/pakk-scorm.py lager zip-filen, med tekstene fra Google Sheets
+apps-script/Code.gs   koden i Google Apps Script (database og logg for tekstene)
 Endringer/            oppgavene fra tilbakemeldingsrunde 2, én fil per økt (kommer ikke med i pakken)
 ```
 
