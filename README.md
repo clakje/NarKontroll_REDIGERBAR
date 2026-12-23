@@ -1,5 +1,8 @@
 # NarKontroll opplæring · Konsept A «Veileder ved siden av»
 
+> **V6 (23.12.2026):** Fagekspertenes tekstendringer fra første redigeringsrunde er skrevet inn i
+> `content/kurs.js`, og regnearket har fått en ny, tom fane **Tekster**. Se `REDIGERING_INSTRUKS.md`.
+
 Et guidet kurs på PC mens deltakeren bruker den ekte NarKontroll-appen på mobilen.
 Kurset viser oppgaven til venstre. Til høyre, i «skannesonen», står det deltakeren skal gjøre
 i appen, med kodene som skal skannes. Se `Losningsforslag.md` del 4 for idé og avgrensning.

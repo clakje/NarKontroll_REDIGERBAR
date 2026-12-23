@@ -6,11 +6,11 @@
  * app.js lager registeret over tekstene (lagTekstregister) og setter data-tekst="<tekst-id>" på elementet
  * som viser teksten. I redigeringsmodus blir hvert slikt element en tekstboks (Quill).
  *
- * Tekstene lagres i samme format som i kurs.js: **fet**, og én linje per punkt eller avsnitt.
+ * Tekstene lagres i samme format som i kurs.js: **fet**, og én linje per punkt, avsnitt eller linjeskift.
  * Visningen går gjennom fmt() i app.js som før, så arket kan ikke legge inn HTML i kurset.
  *
  * Typer (fra registeret):
- *   linje    én linje, med fet skrift
+ *   linje    tekst med fet skrift. Enter gir linjeskift (\n i kurs.js, <br> i kurset)
  *   ren      én linje uten formatering (vises med esc() i app.js: merkelapper, gruppenavn)
  *   liste    ett punkt per linje (punkter)
  *   avsnitt  ett avsnitt per linje (ingressen i hovedmenyen)
@@ -71,11 +71,10 @@
   function skrivModell(id, tekst) {
     var r = reg[id];
     tekst = String(tekst == null ? "" : tekst).replace(/\r/g, "");
-    if (r.type === "linje" || r.type === "ren") {
-      r.sett(tekst.replace(/\s*\n\s*/g, " ").trim());
-    } else {
-      r.sett(tekst.split("\n").map(function (s) { return s.trim(); }).filter(Boolean));
-    }
+    var linjer = tekst.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    if (r.type === "ren") r.sett(linjer.join(" "));
+    else if (r.type === "linje") r.sett(linjer.join("\n"));
+    else r.sett(linjer);
   }
 
   function endret(id) { return lesModell(id) !== lagret[id]; }
@@ -140,7 +139,7 @@
       });
       return s.replace(/[ \t ]+/g, " ").trim();
     }).filter(function (l) { return l !== ""; });
-    return type === "linje" || type === "ren" ? ut.join(" ") : ut.join("\n");
+    return type === "ren" ? ut.join(" ") : ut.join("\n");
   }
 
   // Til historikken: samme formatering som i kurset
@@ -239,9 +238,9 @@
     var holder = document.createElement("div");
     el.appendChild(holder);
 
-    var enLinje = type === "linje" || type === "ren";
+    // «ren» er alltid én linje. I «linje» gir Enter linjeskift
     var bindinger = { tab: false };   // Tab flytter fokus i stedet for å sette inn tabulator
-    if (enLinje) bindinger.enter = { key: "Enter", shiftKey: null, handler: function () { return false; } };
+    if (type === "ren") bindinger.enter = { key: "Enter", shiftKey: null, handler: function () { return false; } };
 
     var quill = new window.Quill(holder, {
       theme: "snow",

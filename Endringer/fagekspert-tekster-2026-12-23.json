@@ -1,0 +1,976 @@
+{
+  "eksportert": "2026-12-23",
+  "kilde": "Google Sheets (redigeringsversjonen)",
+  "tekster": {
+    "meny.ingress": {
+      "innhold": "NarKontroll® er en digital løsning for narkotikaregnskap og kontroll på vanedannende legemidler.\nEtter dette kurset skal du være trygg på å bruke appen på riktig måte.\nDel A, B og D er obligatorisk og omhandler grunnleggende funksjoner. Del C er valgfri, men anbefalt for alle.\n.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T18:19:56.007Z"
+    },
+    "m0-velkommen.1.punkter": {
+      "innhold": "Mobilen med appen **NarKontroll** installert\nAnsatt ID-kortet ditt (inneholder en RFID-brikke)\nCa. 20 minutter",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:17:57.289Z"
+    },
+    "m0-velkommen.2.rad2.merknad": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-02T10:27:22.731Z"
+    },
+    "m0-velkommen.2.rad4.tekst": {
+      "innhold": "Funksjonsknappene er inaktive når et lager (regnskap) ikke er angitt. Trykk på **Velg lager**, og **skann denne lager-QR** ➡️",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-23T10:58:32.786Z"
+    },
+    "m0-velkommen.2.rad4.merknad": {
+      "innhold": "blir satt som angitt lager.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:24:45.176Z"
+    },
+    "m0-velkommen.2.rad5.tekst": {
+      "innhold": "Oransje stripe øverst viser at du nå er i **Opplæringsmodus**. # Du ser **startmenyen i appen med aktive knapper.** # Navnet på innlogget bruker og angitt lagerer vises øverst. # Se på de fargede funksjonsknappene og hvordan de er satt opp. # Alle funksjoner for ulike typer registreringer har sitt unike nøkkelord skrevet med STORE bokstaver.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:49:11.049Z"
+    },
+    "case-1.korttekst": {
+      "innhold": "Pasient Line Danser har smerter og trenger hurtigvirkende smertestillende. # Det er forordnet Oxynorm kaps 5 mg ved behov inntil x 4",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:51:01.635Z"
+    },
+    "case-1.1.rad2.tekst": {
+      "innhold": "**Skann** LEGEMIDDEL ➡️, altså produktkoden. # Skriv inn **mengde** # Trykk **Fortsett**.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:09:11.213Z"
+    },
+    "case-1.1.rad3.merknad": {
+      "innhold": "{Fjerne 11 siffer] Både pasient-ID-kode (11 siffer) og legemiddel-kode, kan ha form som lineær strekkode eller som 2D-kode.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:57:29.861Z"
+    },
+    "case-1.1.rad4.tekst": {
+      "innhold": "Appen går videre til **oppsummering**. # Se nøye over oppbygningen av denne siden med tekst, knapper og brytere. # I virkeligheten skal du nå telle hvor mange Oxynorm det er igjen. Ny beholdning i appen bør stemme med det tallet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:01:37.402Z"
+    },
+    "gruppe.B.tekst": {
+      "innhold": "Øve på å føre regnskap i NarKontroll. Casene bygger på hverandre, så ta dem helst i rekkefølge.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:43:06.169Z"
+    },
+    "m0-velkommen.1.tekst": {
+      "innhold": "Du bruker NarKontroll-appen på mobilen til å gjøre registreringene i et kursmiljø i gjennomgangen av kurset. [linjeskift] Dette kurset viser kodene du skal skanne, og forklarer trinnene. Du trenger:",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:15:03.248Z"
+    },
+    "m0-velkommen.2.rad1.merknad": {
+      "innhold": "Har du allerede logget inn med brukernavn og passord, så logg av igjen.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:19:59.242Z"
+    },
+    "m0-velkommen.2.rad3.merknad": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T18:48:10.319Z"
+    },
+    "m0-velkommen.2.rad5.merknad": {
+      "innhold": "Hvis du avslutter opplæringsmodus tilbakestilles alt du har registrert.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:37:33.967Z"
+    },
+    "case-1.1.rad3.tekst": {
+      "innhold": "Søk opp PASIENT. Se på de ulike knappene i appen Velg **Skann etter KODE** ➡️ denne gangen.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:09:11.213Z"
+    },
+    "case-1.1.rad4.merknad": {
+      "innhold": "En typisk nybegynnerfeil er å forveksle tallet for mengde (transaksjon) med tallet for ny beholdning. Da ville ny beholdning bli 1 stk., og det er jo riv ruskende feil :)",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:02:33.853Z"
+    },
+    "case-1.2.tekst": {
+      "innhold": "Oxynorm er et A-preparat, så registreringen må dobbeltsigneres. Hvis ingen kollega er tilgjengelige for samtidig dobbeltkontroll kan du utsette dobbeltsignatur på noen typer registreringer, deriblant UTTAK til pasient. Hvis du velger å utsette, genereres en signeringsoppgave, og andre brukere som er innlogget på samme lager får et varsel.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T19:35:25.662Z"
+    },
+    "case-1.2.panel.tittel": {
+      "innhold": "Utsette obligatorisk dobbeltsignering?",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:40:42.265Z"
+    },
+    "case-1.2.panel.rad1.etikett": {
+      "innhold": "A-preparater",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-03T20:45:54.647Z"
+    },
+    "case-1.2.panel.rad1.verdi": {
+      "innhold": "Regnskapsføring av narkotiske A-preparater har alltid krav om kontroll og signering av to medarbeidere. Det samme gjelder ved kassering, lån mellom enheter og ved avvik.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:33:11.253Z"
+    },
+    "case-1.2.panel.rad2.etikett": {
+      "innhold": "B-preparater",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-03T20:45:54.647Z"
+    },
+    "case-1.2.panel.rad2.verdi": {
+      "innhold": "Vanedannende B-preparater har ikke krav om dobbelt signering. Mange enheter følger anbefalingen, og har har det allikevel som et lokalt krav. På medisinrommet i Opplæringsmodus er lagerinnstillingen for det satt PÅ.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:39:45.246Z"
+    },
+    "case-1.2.panel.rad3.verdi": {
+      "innhold": "Eksempler på registreringer som kan utsettes er ordinært UTTAK og MOTTAK.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:38:49.229Z"
+    },
+    "case-1.2.panel.rad4.verdi": {
+      "innhold": "Røde funksjonsknapper og/eller røde brytere krever samtidig dobbeltkontroll for å lagre registreringen. Eksempelvis AVVIK og KASSERING.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:38:30.685Z"
+    },
+    "case-1.2.panel.merknad": {
+      "innhold": "Innstillinger for ulike regelsett for hele organisasjonen og den enkelte enhet settes opp av systemforvalter på bestilling fra leder.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:07:37.297Z"
+    },
+    "case-1.3.tittel": {
+      "innhold": "Signer og lagre, og utsett dobbeltsignaturen",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-03T20:59:56.549Z"
+    },
+    "case-1.3.tekst": {
+      "innhold": "I appen ser du over at all info i oppsummeringsbildet er korrekt. # **Trykk på grønn knapp nederst** for å signere på det. # Innlogget bruker må alltid være den som tæppesignerer nye registreringer først. # Tæppe ID-kortet mot telefonen som vist på illustrasjonene til høyre. # Når appen spør om dobbeltsignering, velger du **Utsett kontrollsignering**. # Registreringen er nå kun signert av innlogget bruker",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:50:01.320Z"
+    },
+    "case-1.4.tekst": {
+      "innhold": "På startmenyen har det kommet et varsel på knappen **Signeringsoppgaver og nylig historikk. #** Hva betyr det?",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:51:16.062Z"
+    },
+    "case-1.4.svar2": {
+      "innhold": "Antall manglende dobbeltsignaturer",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-03T21:07:17.777Z"
+    },
+    "case-1.4.forklaring": {
+      "innhold": "Utsatte dobbeltkontroller gir det røde oppgavevarselet. [linjeskift]Varslet forsvinner når alle er signert.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-03T21:08:30.663Z"
+    },
+    "case-2.korttekst": {
+      "innhold": "Line Danser trenger senere igjen en ny dose Oxynorm kaps 5 mg. Uttaket gjør du som i forrige case, men denne gangen stemmer ikke beholdningen. Nå skal du registrere et uttak **med avvik**.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:35:08.467Z"
+    },
+    "case-2.1.tekst": {
+      "innhold": "Du tar ut 1 stk. Oxynorm og teller ny beholdning på nytt (selv om det ikke er lenge siden du telte sist). Det mangler da 1 stk.. Du mistenker at en kollega har glemt å registrere et uttak. Korrigering av beholdningen (**avvik**) kan registreres samtidig med uttaket.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:57:53.416Z"
+    },
+    "case-2.1.rad3.tekst": {
+      "innhold": "Skann 11-sifret pasient-ID",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-23T11:15:19.629Z"
+    },
+    "case-2.1.rad3.merknad": {
+      "innhold": "Ved tekstgjenkjenning bør du føre kameraet jevnt og rolig mot teksten for å unngå feilavlesning, som ikke vil gi treff i oppslaget mot folkeregisteret.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-03T21:33:51.859Z"
+    },
+    "case-2.1.rad4.tekst": {
+      "innhold": "Ny teoretisk beholdning er 38 stk., men etter grundig telling kommer du til at ny faktisk beholdning bare er 37 stk. # Trykk på **Korrigere beholdning (avvik)**",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:37:02.155Z"
+    },
+    "case-2.1.rad4.merknad": {
+      "innhold": "Følg instruksjonene i appen for å korrigere beholdningen. Avvik blir - 1 stk.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-03T21:37:49.516Z"
+    },
+    "case-2.1.rad5.tekst": {
+      "innhold": "Velg årsaken du tenker er mest sannsynlig, og skriv kommentar på hva du tror kan ha skjedd. Legg til avviksregistrering på registreringen av uttaket.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:43:16.954Z"
+    },
+    "case-2.2.punkter": {
+      "innhold": "Dobbeltsigering av avvik kan ikke utsettes. Registreringen lagres ikke før to brukere har signert.\nSIGN2 trenger ikke logge inn på appen, bare tæppe sitt eget ID-kort.\nI opplæringsmodus kan du tæppe ditt eget kort både for SIGN1 og SIGN2. SIGN2 blir da en annen test-kollega.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:46:16.517Z"
+    },
+    "m0-velkommen.2.rad3.tekst": {
+      "innhold": "**Tillat bruk av kamera** hvis appen spør om det.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T18:48:52.084Z"
+    },
+    "m0-velkommen.2.rad1.tekst": {
+      "innhold": "**Start NarKontroll-appen** på mobilen. **Ikke logg inn.**",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T18:50:14.884Z"
+    },
+    "m0-velkommen.2.rad2.tekst": {
+      "innhold": "Trykk på **oransje hatt-ikonet** øverst til høyre på påloggingssiden. {ikon:opplaeringsmodus} Bekreft **Start opplæring**.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:20:35.978Z"
+    },
+    "case-1.1.rad1.tekst": {
+      "innhold": "Trykk på **UTTAK til pasient**.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T18:52:39.093Z"
+    },
+    "case-1.1.rad2.merknad": {
+      "innhold": "Appen viser startbeholdning og utregning. # Legg også merke til at denne enheten er stk.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:51:54.909Z"
+    },
+    "case-1.2.tips": {
+      "innhold": "Referanse: https://www.helsedirektoratet.no/rundskriv/legemiddelhandtering/oppbevaring-og-kontroll-av-legemiddelbeholdning--6-og-9#kontroll-med-legemidler-i-reseptgruppe-a-og-b",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:41:08.736Z"
+    },
+    "case-1.2.punkter": {
+      "innhold": "Få helst en annen til å dobbeltkontrollere samtidig med registreringen, eller så fort som mulig.\nIKKE overlat signeringsoppgaver til neste skift.\nPåstand: Det er bedre at transaksjoner i narkotikaregnskap registreres av én bruker i sanntid, enn at registreringen må utsettes i påvente av samtidig dobbeltsignering av en kollega.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:25:44.314Z"
+    },
+    "case-1.3.punkter": {
+      "innhold": "**Tæpping er lik din signatur** med brukernavn på at transaksjonen er legitim, og at ny beholdning er korrekt.\nDet er umulig å registrere usignerte transaksjoner.\n**SIGN1** er brukernavn på innlogget bruker som signerte først.\n**SIGN2** er brukernavn på medarbeider som dobbeltsignerte.\nAlle signaturer logges med tidsstempel.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:48:07.310Z"
+    },
+    "case-2.1.rad5.merknad": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T20:19:13.221Z"
+    },
+    "case-2.1.rad6.tekst": {
+      "innhold": "Oppsummeringsbildet viser nå varsel om avviket, og ny faktisk **beholdning er korrigert**.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:40:59.651Z"
+    },
+    "case-2.2.tittel": {
+      "innhold": "Krav om samtidig dobbeltkontroll",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:01:04.500Z"
+    },
+    "case-2.2.tips": {
+      "innhold": "Skal samme pasient ha flere ulike legemidler? Slå på bryteren **Nytt uttak til samme pasient** før du signerer. Da slipper du å skanne pasienten på nytt.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T20:32:41.482Z"
+    },
+    "case-3.korttekst": {
+      "innhold": "Forordningen på Fentanylplaster til pasient Finn Dottno har blitt endret, og den planlagte dosen var allerede blitt klargjort. Plasteret skal tilbake på lager.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:05:43.652Z"
+    },
+    "case-3.2.tekst": {
+      "innhold": "Senere på vakten rydder du i medisintrallen. Du finner en emballert løs Sobril-tablett, men du vet ikke hvilken pasient den ble klargjort til.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T20:44:27.660Z"
+    },
+    "case-4.tittel": {
+      "innhold": "MOTTAK fra - og RETUR til APOTEKET",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T20:48:16.825Z"
+    },
+    "case-4.korttekst": {
+      "innhold": "Det kommer forsyninger fra apoteket. Registrer MOTTAK av fire legemidler.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T20:59:14.263Z"
+    },
+    "case-4.1.tips": {
+      "innhold": "Det er flere unntak fra denne regelen som overstyres, for eksempel mikstur endoseflasker. Sjekk alltid om enheten er i stk, ml eller i annen enhet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:19:24.929Z"
+    },
+    "case-4.1.rad1.tekst": {
+      "innhold": "Trykk på **APOTEKET**, og velg **MOTTAK fra APOTEKET**",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T20:52:50.905Z"
+    },
+    "case-4.2.tekst": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:24:00.892Z"
+    },
+    "case-4.3.tekst": {
+      "innhold": "Når du rydder etter mottaket, oppdager du at 2 stk. Dolcontin depottab 100 mg har gått ut på dato. De skal i RETUR til apoteket.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:27:35.207Z"
+    },
+    "case-4.3.rad1.tekst": {
+      "innhold": "Trykk på **APOTEKET**, og velg **RETUR til APOTEKET**",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T21:05:34.525Z"
+    },
+    "case-4.3.rad3.merknad": {
+      "innhold": "OBS at papirskjema vedlagt retur-sendingen til apoteket kan være påkrevet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T21:05:34.525Z"
+    },
+    "case-4.3.tips": {
+      "innhold": "RETUR til apoteket er ofte A-/B-preparater som innleveres dit for sikker destruksjon. Grunnen kan være utløpt holdbarhet, eller fordi enheten ikke ønsker å spare på beholdningen. Returer leveres etter lokale prosedyrer.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:27:35.207Z"
+    },
+    "case-4.3.rad3.tekst": {
+      "innhold": "Tæpp ID-kortet to ganger for å signere og dobbeltsignere. (Kun mulig i opplæringsmodus)",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T21:17:12.225Z"
+    },
+    "case-4.4.forklaring": {
+      "innhold": "Hovedregel er at flytende legemidler på 10 ml eller mer registreres som ml.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T21:11:15.494Z"
+    },
+    "case-4.5.forklaring": {
+      "innhold": "Hovedregel er at flytende legemidler UNDER 10 ml registreres som stk.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T21:11:48.372Z"
+    },
+    "case-5.korttekst": {
+      "innhold": "Finn igjen registreringene du har gjort, og fullfør dobbeltsignaturene",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T21:23:28.009Z"
+    },
+    "case-5.1.tekst": {
+      "innhold": "Noen registreringer mangler dobbeltsignatur. Tenk deg at det er en annen kollega som har registrert disse, og at du nå er den som skal kontrollsignere.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-07T21:24:01.912Z"
+    },
+    "case-5.1.punkter": {
+      "innhold": "I opplæringsmodus finnes bare dine egne registreringer. Derfor spiller du kollegaen her.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T17:42:29.905Z"
+    },
+    "case-5.1.rad1.tekst": {
+      "innhold": "Trykk på **Signeringsoppgaver og nylig historikk**.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T18:35:10.302Z"
+    },
+    "case-5.1.rad1.merknad": {
+      "innhold": "Du må tæppe ID-kortet fordi du her får tilgang til pasientopplysninger.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T18:35:10.302Z"
+    },
+    "case-5.1.rad2.tekst": {
+      "innhold": "Se over knapper og funksjoner.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T18:40:28.433Z"
+    },
+    "case-5.1.rad3.tekst": {
+      "innhold": "Kontroller det øverste kortet på fanen Signeringsoppgaver (den eldste hendelsen som mangler SIGN2). **Langtrykk** på registreringen.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:58:03.048Z"
+    },
+    "case-5.1.rad3.merknad": {
+      "innhold": "Du får opp ulike valg for **etterbehandling av hendelsen.**",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:44:26.301Z"
+    },
+    "case-5.1.rad4.tekst": {
+      "innhold": "Trykk på **Kontrollsignere** og bekreft opplysningene. Bekrefte at tallet på Beholdning NÅ er korrekt, ved å tæppe ID-kortet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T17:43:57.546Z"
+    },
+    "case-5.1.rad4.merknad": {
+      "innhold": "I opplæringsmodus tæpper du ditt eget kort igjen. Da signerer en testkollega.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T17:44:32.443Z"
+    },
+    "case-5.1.rad5.tekst": {
+      "innhold": "Gjenta til det ikke er flere signeringsoppgaver igjen. Gå tilbake til startmenyen. Det røde varslet forsvinner når alle dobbeltsigneringer er gjort.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T18:39:26.625Z"
+    },
+    "case-5.2.tekst": {
+      "innhold": "Signeringsoppgaver og nylig historikk har to faner. Du kan filtrere i begge visningene ved å bruke skanning eller skrive inn legemiddelnavn. I fanen Nylig historikk kan du også filtrere på hendelsestype.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T18:53:34.792Z"
+    },
+    "case-5.2.punkter": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T18:53:34.792Z"
+    },
+    "case-5.2.tips": {
+      "innhold": "Kommentarer på AVVIK er skjult i appen slik at du kan føle deg trygg på å skrive om de faktiske forholdene som du tror er årsaken. Medisinromansvarlige og ledere ser kommentarene og behandler avvik i NarKontroll-portalen.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T17:51:23.509Z"
+    },
+    "case-5.2.rad1.tekst": {
+      "innhold": "Gå tilbake inn på fanen **Nylig historikk**",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T18:53:34.792Z"
+    },
+    "case-5.2.rad2.tekst": {
+      "innhold": "Trykk på knapp for å søke med kamera og skanne produktkoden ➡️",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:08:07.760Z"
+    },
+    "case-5.2.rad2.merknad": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T18:59:02.455Z"
+    },
+    "case-5.2.rad3.tekst": {
+      "innhold": "Du kan skrive en etterkommentar på alle registreringer. Langtrykk på en registrering, og skriv kommentar:",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:07:45.761Z"
+    },
+    "case-5.2.rad3.merknad": {
+      "innhold": "\"Pas. tok bare en halv tab.\"",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:08:18.138Z"
+    },
+    "case-5.2.rad4.tekst": {
+      "innhold": "Langtrykk på registreringen med **UTTAK** til pasient, og velg **Etterkassere**. Skriv inn restmengden på 0,5 som ble kassert, hvis pasienten likevel ikke fikk hele mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:07:45.761Z"
+    },
+    "case-5.2.rad4.merknad": {
+      "innhold": "0,5 stk. Registrering av etterkassering påvirker IKKE lagerbeholdningen, men dokumenterer at legemidlet som allerede var registrert som uttak til pasient måtte kasseres.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:11:06.823Z"
+    },
+    "case-5.3.tittel": {
+      "innhold": "Utsatt utsettelse",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:00:29.531Z"
+    },
+    "case-5.3.tekst": {
+      "innhold": "En utsatt dobbeltkontroll gir det røde varselet på **Signeringsoppgaver og nylig historikk**.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:12:35.889Z"
+    },
+    "case-5.3.tips": {
+      "innhold": "Hvis du registrerer en hendelse på et legemiddel som mangler dobbeltsignatur på forrige registrering, får du tilbud om å dobbeltsignere også denne forrige registreringen. Det gjelder selvsagt ikke hvis det er din egen registrering.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:00:29.531Z"
+    },
+    "case-5.4.svar2": {
+      "innhold": "Kun lageransvarlige (medisinromsansvarlige og ledere)",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:20:00.413Z"
+    },
+    "d-akuttvogn.1.punkter": {
+      "innhold": "**Etterfylle etter bruk til pasient:** # Registrere «UTTAK til pasient» med pasient-ID og legg til kommentar: «Akuttvogn etterfylling». # Hvis legemidlet kun ble anbrudd og ikke gitt til pasient bruk også funksjonen for ETTERKASSERE.\n**Etterfylle grunnet utløpt holdbarhet:** # Registrere KASSERE små mengder lokalt (hvis du kaster det lokalt), eller RETUR til APOTEKET (hvis du sender det til apoteket). Følge lokale rutiner.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:15:42.407Z"
+    },
+    "d-akuttvogn.tittel": {
+      "innhold": "Etterfylle akuttvogn",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:29:00.602Z"
+    },
+    "d-akuttvogn.korttekst": {
+      "innhold": "Akuttvognen etterfylles etter bruk til pasient og når holdbarheten er utløpt. Her er anbefalt fremgangsmåte for å registrere dette tydelig:",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:29:00.602Z"
+    },
+    "d-rette-opp-feil.1.tekst": {
+      "innhold": "Har en kollega glemt å registrere noe, skal det rapporteres! Det er ikke angiveri. Det sørger for at regnskapet stemmer, og forebygger slurv og mulighetsrommet for misbruk og underslag.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T19:32:07.256Z"
+    },
+    "d-rette-opp-feil.2.tekst": {
+      "innhold": "Registrere mottak fra apoteket nøyaktig med en gang leveransen ankommer. Summen av MOTTAK brukes i månedsrapporter som samstemmes mot levert mengde fra apoteket.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:27:37.948Z"
+    },
+    "d-rette-opp-feil.2.punkter": {
+      "innhold": "Hvis du har et stort pluss-avvik (alt for mye i beholdning) kan årsaken være at det ikke er registrert MOTTAK. Registrere i så fall mottaket først!",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:27:37.948Z"
+    },
+    "d-rette-opp-feil.1.punkter": {
+      "innhold": "Årsaken til avvik skyldes oftere forglemmelser enn tyveri, men enkelte kolleger kan glemme vel mye, og trenger å få klar beskjed om å bedre sine rutiner. Vi må ha i minnet at hvert eneste år blir helsepersonell tatt for rusbruk og tyveri, og det kan skje overalt.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:22:08.656Z"
+    },
+    "d-rette-opp-feil.korttekst": {
+      "innhold": "Brukerfeil og feil i regnskapsføring skal forbi synlige. Ikke forsøke å dekke over eller skjule feilen. I NarKontroll-appen kan man ikke endre på tidligere registreringer - kun registrere avvik og skrive kommentar og etterkommentar som forklarer feilen.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:20:35.887Z"
+    },
+    "d-rette-opp-feil.3.tekst": {
+      "innhold": "Registrere i appen samtidig med transaksjonen - ikke tenke at du gjør det etterpå. Da er det fort gjort å glemme det.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:31:27.565Z"
+    },
+    "d-glemmekort.korttekst": {
+      "innhold": "Synkronisering av knytningen mellom bruker og nytt personlig ansattkort kan ta opptil 60 minutter, men ofte går det fortere. Følge fremgangsmåten under om du må bruke glemmekort som ditt midlertidig kort, eller om din bruker-ID i NarKontroll er manuelt opprettet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:05:24.775Z"
+    },
+    "d-glemmekort.1.tittel": {
+      "innhold": "Sett/resett knytning til ansattkort",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T19:48:29.666Z"
+    },
+    "d-glemmekort.1.punkter": {
+      "innhold": "Klikk på ditt eget navn (**Profil**), klikk **Nullstill eget ansattkort**, og **Bekreft**. Du logges ut. **Logg inn på nytt**, og du blir bedt om å tæppe ditt nye/midlertidige ansattkort.\nOm nødvendig gjenta på neste vakt.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:49:42.353Z"
+    },
+    "d-kjekt-a-vite.1.tekst": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T20:15:53.326Z"
+    },
+    "d-kjekt-a-vite.1.punkter": {
+      "innhold": "NarKontroll er altså ikke bare en mobilapp. I et webgrensesnitt kalt **NarKontroll-portalen** får ledere og/eller lageransvarlige full oversikt, med rapporter og filtrering av registreringene.\nDet er mekanismer i NarKontroll som kan identifisere mistenkelig aktivitet, men detaljene for det er ikke åpen informasjon.\nApotekpersonell, kontrollører og forvaltere jobber også med kontrollvirksomhet i NarKontroll-portalen.\nFor de teknisk interesserte: NarKontroll bor i Sykehuspartners skyløsning HSØ Almen Sky og driftes med Azure fra Microsoft.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:54:52.518Z"
+    },
+    "d-kjekt-a-vite.korttekst": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T20:14:35.561Z"
+    },
+    "d-kjekt-a-vite.2.punkter": {
+      "innhold": "Hvis du glemmer å fullføre en påbegynt registrering, varsler appen via operativsystemet etter kort tid.\nEn stjerne (*) etter legemiddelnavnet betyr at enhetsmengden er overstyrt. Eksempel: «Metadon DNE mikst oppl 50 mg/flaske (40)*» er 1 stk, og ikke 40 ml.\nDet er eget regnskap for alle legemidler med unike navn eller unike styrker/mengder. Synonympreparatene «Zopiclone tab 7,5 mg» og «Imovane tab 7,5 mg» er eksempelvis ulike regnskap.\nDet samme gjelder «Oxycodone Hameln inj/inf, oppl 10 mg/ml (1)» og «Oxycodone Hameln inj/inf, oppl 10 mg/ml (2)» som er ulike regnskap.\nPå registreringer med pasient-ID kan du skanne pasient og legemiddel i motsatt rekkefølge ved å trykke på vendepilene. [Kan man også det på overføring?]",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:50:56.369Z"
+    },
+    "d-forbedring.1.tekst": {
+      "innhold": "Melde feil, endringsønsker og forslag til din lokale forvalter først! Kontaktmail til arbeidsgruppen ved Sykehuset Østfold er: narkontroll@so-hf.no",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T20:23:50.848Z"
+    },
+    "case-6.korttittel": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T21:13:28.445Z"
+    },
+    "case-6.korttekst": {
+      "innhold": "Intern transaksjon - Overfør frem og tilbake mellom medisinrommet og underlageret",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T19:59:45.612Z"
+    },
+    "case-6.1.tittel": {
+      "innhold": "Noen enheter har fremskutt(e) underlagre som for eksempel en medisintralle lokalisert nærmere pasienten.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T19:44:17.425Z"
+    },
+    "case-6.1.tekst": {
+      "innhold": "I Opplæringsmodus heter underlageret **Test Underlager (opplæring)**.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T20:34:54.146Z"
+    },
+    "case-6.1.rad1.merknad": {
+      "innhold": "[BYTTE OM PUNKT 2 OG 3]",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T20:35:58.309Z"
+    },
+    "case-7.korttekst": {
+      "innhold": "En kollega har spart på to halve tabletter som du heller vil kassere. Registrere KASSERE for å dokumentere kassasjon som skal regnes som en transaksjon i regnskapet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T21:05:59.315Z"
+    },
+    "case-7.1.tekst": {
+      "innhold": "KASSERE brukes for å dokumentere lokal kassasjon av små mengder, der **mengden skal trekkes fra beholdningen**. Hvis kassasjonen skal knyttes til en pasient velger du det. Eksempler:",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T20:59:33.199Z"
+    },
+    "case-7.1.punkter": {
+      "innhold": "En tablett du må erstatte med en ny fordi du mistet den på gulvet\nEn halv tablett du vil bli kvitt fra beholdningen\nEn skvett mikstur som ikke er noe å samle på\nEn ampulle som knuser ved anbrudd",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T20:59:33.199Z"
+    },
+    "case-7.3.tekst": {
+      "innhold": "ETTERKASSERE brukes for å dokumentere lokal kassasjon av små mengder, som det nylig er registrert uttak til pasient på. Da registrerer du etterkassere på selve hendelseskortet - ikke på funksjonsknappen KASSERE. Langtrykk på registreringen med **UTTAK** til pasient, og velg **Etterkassere**. Skriv inn mengden som ble kassert. Eksempler:",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T21:01:34.734Z"
+    },
+    "case-7.3.punkter": {
+      "innhold": "Pasienten tok bare imot deler av dosen\nPasienten spyttet ut medisinen\nKassasjon av rester fra Standard EDA\nKassasjon etter titreringsuttak",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T21:05:24.293Z"
+    },
+    "case-7.3.tips": {
+      "innhold": "På enkelte legemidler som Standard EDA kan du registrere 1 stk som uttak til pasient og 100 ml som etterkassere.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T21:10:23.905Z"
+    },
+    "case-8.1.tekst": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T21:19:21.283Z"
+    },
+    "case-8.1.punkter": {
+      "innhold": "Utlån må gjøres fra medisinrom, ikke fra underlager.\nMedarbeiderne fra de to enhetene må møtes fysisk for kontroll, dokumentasjon og overlevering.\nDen som mottar (låner inn), må fremvise sin QR-kode til sitt medisinrom, helst i sin påloggede app eller eventuelt på en utskrift.\nDen som mottar (låner inn) må dobbeltsignere registreringen av utlånet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:22:49.574Z"
+    },
+    "case-8.3.tittel": {
+      "innhold": "Innlånsenheten får en ny signeringsoppgave",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T21:23:43.419Z"
+    },
+    "case-8.3.punkter": {
+      "innhold": "Du som låner ut, signerer bare for selve utlånet og din egen nye beholdning.\nDen som låner inn, dobbeltsignerer utlånet, og for sin egen nye beholdning.\nEn tredje bruker dobbeltsignerer INNLÅNET på mottakerens lager.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-08T21:23:43.419Z"
+    },
+    "case-8.3.tips": {
+      "innhold": "Hvis du vil kan du bytte lager til Medisinrom 2 og dobbeltsignere innlånet der.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:42:35.640Z"
+    },
+    "case-6.1.rad4.tekst": {
+      "innhold": "Merk at du også får opp ny beholdning på inntakslageret. Kontroller oppsummeringen, og tæpp ID-kortet for å signere.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T19:50:37.713Z"
+    },
+    "case-6.2.tittel": {
+      "innhold": "Reversere transaksjonen",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T19:57:02.917Z"
+    },
+    "case-6.2.tekst": {
+      "innhold": "Du får høre fra en kollega at det er en bestemmelse om maksimalt 10 stk av hvert legemiddel på underlageret, og du må **TILBAKEFØRE** til medisinrommet",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:04:44.739Z"
+    },
+    "case-6.2.rad1.tekst": {
+      "innhold": "Start med å bytte lager. Trykk på knappen for lager, og skann eller velg underlageret. Deretter trykk på **TILBAKEFØRE** fra eget underlager.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:07:39.909Z"
+    },
+    "case-6.2.rad1.merknad": {
+      "innhold": "Se at andre funksjonsknapper er deaktiverte på underlagre.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:07:39.909Z"
+    },
+    "case-6.2.rad3.merknad": {
+      "innhold": "10 stk",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:08:24.806Z"
+    },
+    "case-6.3.tittel": {
+      "innhold": "Bytt angitt lager tilbake til medisinrommet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:15:16.275Z"
+    },
+    "case-6.3.tekst": {
+      "innhold": "Har din enhet underlagre eller jobber du på flere enheter, må du være spesielt oppmerksom på at du er på riktig lager/narkotikaregnskap.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:15:59.614Z"
+    },
+    "case-6.3.punkter": {
+      "innhold": "Transaksjoner med apoteket kan bare registreres på medisinrom, ikke på underlagre.\nDet samme gjelder lån til og fra annen enhet.\nSe også at underlageret bare har et begrenset utvalg av de mest brukte legemidlene.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:15:16.275Z"
+    },
+    "case-8.2.tittel": {
+      "innhold": "Registrer utlån til annen enhet",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:25:34.391Z"
+    },
+    "case-8.2.tekst": {
+      "innhold": "",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:25:34.391Z"
+    },
+    "case-8.2.rad1.tekst": {
+      "innhold": "Trykk først på **LÅN** til/fra annen enhet, og deretter **UTLÅN**",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:29:03.532Z"
+    },
+    "case-8.2.rad3.tekst": {
+      "innhold": "Skann lager-QR til mottaker ➡️.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:13:05.840Z"
+    },
+    "case-8.2.rad4.tekst": {
+      "innhold": "LÅN er en rød knapp. Du og den som låner må begge signere med en gang. I Opplæringsmodus tæpper du ditt eget kort **to ganger**. SIGN2 blir en testkollega.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:29:03.532Z"
+    },
+    "case-8.3.tekst": {
+      "innhold": "Når låneregistreringen lagres, får mottakerenheten en signeringsoppgave på sitt lager: Dobbeltsignering for INNLÅN. Den må signeres av en tredje bruker.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:40:39.739Z"
+    },
+    "case-9.korttekst": {
+      "innhold": "Tell beholdningen, sjekk holdbarheten og registrer KONTROLL.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:52:52.700Z"
+    },
+    "case-9.1.tekst": {
+      "innhold": "Bruk den gule knappen for å dokumentere KONTROLL av beholdning. Kontroll av alle beholdninger skal gjøres regelmessig i henhold til lokale bestemmelser. Hvis det kun er en gang i måneden anbefaler NarKontroll at det gjøres rett før månedsskifte.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:54:14.175Z"
+    },
+    "case-9.1.punkter": {
+      "innhold": "Det er mest effektivt og sikkert å skanne legemidlene. Da går appen direkte tilbake til **Skann legemiddel** etter hver signering. Velger du fra listen, går appen tilbake til listen.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:52:52.700Z"
+    },
+    "case-9.1.rad4.merknad": {
+      "innhold": "Du vil fort se at kontroll av beholdning går unna på rekordtid.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:52:52.700Z"
+    },
+    "case-9.1.tittel": {
+      "innhold": "Regelmessig telle- og holdbarhetskontroll",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:54:14.175Z"
+    },
+    "case-9.2.tekst": {
+      "innhold": "Legemidler som er KONTROLL-signert de siste 12 timene, skjules fra listen. Slå på den grønne bryteren for å se alle. De som er kontrollert, har grønn check.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:57:52.206Z"
+    },
+    "case-9.2.punkter": {
+      "innhold": "Bruk gjerne filter for reseptgruppene.\nSe til slutt over listen at alle legemidlene i beholdningen er KONTROLL-signert de siste 12 timene.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:57:52.206Z"
+    },
+    "case-9.3.svar1": {
+      "innhold": "Registrerer et avvik med det du tror er årsaken og kommentar",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-10T20:59:57.288Z"
+    },
+    "d-glemmekort.1.tekst": {
+      "innhold": "Logg inn som vanlig. Hvis din NarKontroll-bruker mangler knytning til ansatt ID-kortet må du koble det først for å få bruke appen.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T19:57:25.644Z"
+    },
+    "d-glemmekort.1.tips": {
+      "innhold": "Når du igjen besitter ditt eget ansattkort, må du gjenta prosessen.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T19:58:05.076Z"
+    },
+    "d-glemmekort.tittel": {
+      "innhold": "Nytt ansattkort eller glemmekort?",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:05:24.775Z"
+    },
+    "d-glemmekort.korttittel": {
+      "innhold": "Ansatt ID-kort",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T19:42:24.347Z"
+    },
+    "gruppe.A.tekst": {
+      "innhold": "Gjør denne først! Kurset skjer i Opplæringsmodus...",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:10:55.286Z"
+    },
+    "m0-velkommen.1.tittel": {
+      "innhold": "Forutsetninger",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T20:16:12.325Z"
+    },
+    "case-1.2.tittel": {
+      "innhold": "Samtidig dobbeltkontroll eller senere dobbeltsignering?",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T21:34:51.730Z"
+    },
+    "case-2.3.tekst": {
+      "innhold": "I Case 1 kunne du utsette dobbeltkontrollen. # Hvorfor kunne du ikke det nå?",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:04:35.824Z"
+    },
+    "case-3.1.rad3.merknad": {
+      "innhold": "Du kan velge **Ukjent pasient** hvis du ikke vet hvilken pasient legemidlet kommer fra.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:08:21.666Z"
+    },
+    "case-3.1.rad4.tekst": {
+      "innhold": "Kontroller oppsummeringsbildet, og tæpp ID-kortet for å signere. Utsett kontrollsignering.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:32:29.560Z"
+    },
+    "case-4.1.tekst": {
+      "innhold": "Mengdeenheten for de fleste legemidler er stk. # For flytende legemidler gjelder hovedregelen:",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:19:24.929Z"
+    },
+    "case-4.1.rad2.tekst": {
+      "innhold": "Skann ➡️, og skriv inn mengden. Før du signerer transaksjonene, slå på bryteren **Nytt mottak på samme lager**, fordi du skal registrere flere mottak etter hverandre.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:11:06.731Z"
+    },
+    "case-4.1.punkter": {
+      "innhold": "**Produkt på 10 ml eller mer** registreres i ml.\n**Produkt under 10 ml** registreres i stk.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:19:24.929Z"
+    },
+    "case-4.1.rad3.merknad": {
+      "innhold": "Flytende flerdoseflaske, 180 ml per flaske. Altså ml.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:21:56.782Z"
+    },
+    "case-3.2.rad4.tekst": {
+      "innhold": "Tæpp ID-kortet for å signere og lagre. Utsett kontrollsignering.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T22:32:47.067Z"
+    },
+    "m0-velkommen.1.tips": {
+      "innhold": "Du kan gjøre kurset alene eller sammen med en kollega. Hvis dere er to må dere være konsekvent på hvem som signerer først og sist. Hvis kurset gjøres via Læringsportalen får bare innlogget bruker kurset registrert som gjennomført.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:01:13.866Z"
+    },
+    "case-5.1.tittel": {
+      "innhold": "Signere som bruker 2",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:03:22.661Z"
+    },
+    "case-2.1.rad2.tekst": {
+      "innhold": "Skann produktkoden ➡️, og skriv inn mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:10:00.564Z"
+    },
+    "case-3.1.rad2.tekst": {
+      "innhold": "Skann produktkoden ➡️, og skriv inn mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:10:34.303Z"
+    },
+    "case-3.1.rad3.tekst": {
+      "innhold": "Skann pasient-ID-koden ➡️.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:10:34.303Z"
+    },
+    "case-3.2.rad2.tekst": {
+      "innhold": "Skann produktkoden ➡️, og skriv inn mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:10:45.088Z"
+    },
+    "case-4.1.rad3.tekst": {
+      "innhold": "Skann ➡️, skriv inn mengden, og signer og lagre.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:11:06.731Z"
+    },
+    "case-4.2.rad1.tekst": {
+      "innhold": "Skann ➡️, skriv inn mengden, og signer og lagre.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:11:20.218Z"
+    },
+    "case-4.2.rad2.tekst": {
+      "innhold": "Skann ➡️, skriv inn mengden, og signer og lagre.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:11:20.218Z"
+    },
+    "case-4.3.rad2.tekst": {
+      "innhold": "Skann produktkoden ➡️, og skriv inn mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:11:40.472Z"
+    },
+    "case-6.1.rad2.tekst": {
+      "innhold": "Skann koden til underlageret ➡️.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:12:04.274Z"
+    },
+    "case-6.1.rad3.tekst": {
+      "innhold": "Skann produktkoden ➡️, og skriv inn mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:12:04.274Z"
+    },
+    "case-6.2.rad2.tekst": {
+      "innhold": "Skann koden til underlageret ➡️.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:12:19.566Z"
+    },
+    "case-6.2.rad3.tekst": {
+      "innhold": "Skann produktkoden ➡️, og skriv inn mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:12:19.566Z"
+    },
+    "case-7.1.rad2.tekst": {
+      "innhold": "Skann produktkoden ➡️, og skriv inn mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:12:35.884Z"
+    },
+    "case-8.2.rad2.tekst": {
+      "innhold": "Skann produktkoden ➡️, og skriv inn mengden.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:13:05.840Z"
+    },
+    "case-9.1.rad2.tekst": {
+      "innhold": "Skann produktkoden ➡️.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-15T23:13:21.019Z"
+    },
+    "gruppe.C.listetekst": {
+      "innhold": "Valgfritt, men anbefalt for alle - gjerne når del A og B er fullført.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T17:40:55.631Z"
+    },
+    "gruppe.D.tekst": {
+      "innhold": "Gode råd og innlogging med brukernavn og passord.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T17:40:55.631Z"
+    },
+    "case-5.3.punkter": {
+      "innhold": "Begrense bruken av utsatt dobbeltsignering.\nIkke overlat signeringsoppgaver til neste skift!",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:00:29.531Z"
+    },
+    "d-akuttvogn.1.tekst": {
+      "innhold": "Fra hovedlageret:",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:18:51.326Z"
+    },
+    "d-akuttvogn.1.tips": {
+      "innhold": "Altså etterfyller du akuttvognen med beholdningen som du registrerer ut av regnskapet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:18:51.326Z"
+    },
+    "d-akuttvogn.1.tittel": {
+      "innhold": "Hvordan dokumentere etterfylling av akuttvogn? Ulik fremgangsmåte for ulik årsak:",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:17:43.596Z"
+    },
+    "d-rette-opp-feil.tittel": {
+      "innhold": "Håndtering av feil",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:28:55.357Z"
+    },
+    "d-rette-opp-feil.1.tips": {
+      "innhold": "Bruk avvik når det er avvik!",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T18:34:26.771Z"
+    },
+    "d-forbedring.1.tips": {
+      "innhold": "NarKontroll har foreløpig ikke integrasjon mot andre kliniske - eller logistikksystemer.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:00:53.848Z"
+    },
+    "m12-gode-rad.1.punkter": {
+      "innhold": "Skanning er sikrest og går fortest. Hvis mulig skann produktkoden på dosen du skal benytte, fremfor å velge manuelt fra listen.\nKun hvis produktkode mangler eller ikke kan skannes, skal du velge fra listen. Vis da aktsomhet, fordi navnelikhet gir fare for forveksling.\nPasient-ID bør også som hovedregel skannes med kode, fordi mobiltelefonens optiske tegngjenkjenning kan feiltolke tall.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:11:53.099Z"
+    },
+    "m12-gode-rad.1.tekst": {
+      "innhold": "Kameraet kan lett fange opp andre produktkoder og fødselsnumre\" i skuddlinjen\" enn det du siktet mot.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:11:53.099Z"
+    },
+    "m12-gode-rad.2.tekst": {
+      "innhold": "Gjør dette først hvis appen henger: Avslutt og start appen på nytt.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:14:38.619Z"
+    },
+    "m12-gode-rad.5.punkter": {
+      "innhold": "Skjemaet brukes ved varslet nedetid, og den første timen ved uventet eller plutselig nedetid.\nVarer nedetiden over 60 minutter, bytter dere til enkeltvis skjema per legemiddel.\nNår nedetiden er over, etterregistreres alt i appen. Skriv kommentar på disse etterregistreringene: «Etterregistrert, fra kl. [klokkeslett], [brukernavn]». Brukernavnet er til kollegaen som signerte på papirskjemaet.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:19:27.278Z"
+    },
+    "m12-gode-rad.6.svar2": {
+      "innhold": "Fører registreringene løpende på «Nødskjema ved nedetid»",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:19:57.893Z"
+    },
+    "m12-gode-rad.6.svar3": {
+      "innhold": "Bruker post-it lapp",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:20:34.244Z"
+    },
+    "m13-avslutning.korttekst": {
+      "innhold": "Kurset i opplæringsmodus er ferdig. Til slutt sjekker du at du har tilgang med din egen bruker.",
+      "navn": "Saxe Dingstad",
+      "tidspunkt": "2026-12-21T19:21:51.493Z"
+    }
+  }
+}

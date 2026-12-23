@@ -93,16 +93,17 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  // Tekst fra innholdet: **fet**, [AVKLARES: …] og {ikon:opplaeringsmodus} (bilde fra assets/)
+  // Tekst fra innholdet: **fet**, [AVKLARES: …], {ikon:opplaeringsmodus} (bilde fra assets/) og linjeskift (\n)
   function fmt(t) {
     return esc(t)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n/g, "<br>")
       .replace(/\[AVKLARES:\s*([^\]]*)\]/g, '<mark class="avklares">AVKLARES: $1</mark>')
       .replace(/\{ikon:([a-z-]+)\}/g, '<img class="tekstikon" src="assets/ikon-$1.svg" alt="">');
   }
 
   function ren(t) {
-    return String(t || "").replace(/\*\*/g, "").replace(/\s*\[AVKLARES:[^\]]*\]/g, "").replace(/\s*\{ikon:[a-z-]+\}/g, "");
+    return String(t || "").replace(/\s*\n\s*/g, " ").replace(/\*\*/g, "").replace(/\s*\[AVKLARES:[^\]]*\]/g, "").replace(/\s*\{ikon:[a-z-]+\}/g, "");
   }
 
   /* ───────────── Redigerbare tekster ───────────── */
@@ -711,12 +712,13 @@
 
   // Hele registreringen på én side: det deltakeren gjør i appen, i appens rekkefølge,
   // med QR-koden og mengden på raden der de trengs.
-  // Rad: { tekst, kode?, mengde?, enhet?, merknad? }
+  // Rad: { tekst, kode?, mengde?, enhet?, merknad?, utenQr? }. utenQr: navn og fødselsnummer uten QR-kode
   function rekkeHtml(rekke, sid) {
     var h = '<ol class="rekke">' + rekke.map(function (r, i) {
       var k = r.kode && KODER[r.kode];
       var pid = sid + ".rad" + (i + 1);
-      var rad = '<li class="rekke-rad"' + (k ? " data-qr" : "") + '><span class="rekke-nr" aria-hidden="true">' + (i + 1) + "</span>" +
+      var medQr = k && !r.utenQr;
+      var rad = '<li class="rekke-rad"' + (medQr ? " data-qr" : "") + '><span class="rekke-nr" aria-hidden="true">' + (i + 1) + "</span>" +
         '<div class="rekke-tekst"><p' + tb(pid + ".tekst", "Det deltakeren gjør i appen") + ">" + fmt(r.tekst) + "</p>";
       if (r.kode && !k) rad += '<p class="rekke-merknad">' + ikon("i-obs") + "Koden " + esc(r.kode) + " finnes ikke i koder.js.</p>";
       if (k) rad += '<p class="rekke-navn">' + esc(k.navn) + "</p>" + kodeMetaHtml(r.kode);
@@ -725,10 +727,10 @@
       }
       if (vis(r.merknad)) rad += '<p class="rekke-merknad"' + tb(pid + ".merknad", "Merknad") + ">" + fmt(r.merknad) + "</p>";
       rad += "</div>";
-      if (k) rad += '<div class="rekke-qr">' + qrFlateHtml(r.kode, i) + "</div>";
+      if (medQr) rad += '<div class="rekke-qr">' + qrFlateHtml(r.kode, i) + "</div>";
       return rad + "</li>";
     }).join("") + "</ol>";
-    if (dev && rekke.some(function (r) { return r.kode; })) h += '<span class="dev-hint">' + ikon("i-verktoy") + "Klikk en kode for å skanne</span>";
+    if (dev && rekke.some(function (r) { return r.kode && !r.utenQr; })) h += '<span class="dev-hint">' + ikon("i-verktoy") + "Klikk en kode for å skanne</span>";
     return h;
   }
 
@@ -1106,7 +1108,7 @@
     }
     m.steg.forEach(function (s) {
       if (s.type === "skann") legg(s.kode);
-      if (s.type === "registrer") (s.rekke || []).forEach(function (r) { legg(r.kode); });
+      if (s.type === "registrer") (s.rekke || []).forEach(function (r) { if (!r.utenQr) legg(r.kode); });
     });
     return liste;
   }
@@ -1214,7 +1216,7 @@
   // Tegningen i ruta: QR-koden, appknappen som skal trykkes, ID-kortet, eller en telefon med et ikon for handlingen
   function ruteBilde(r) {
     var k = r.kode && KODER[r.kode];
-    if (k) return '<div class="rute-qr">' + kodeSvg(k) + "</div>";
+    if (k && !r.utenQr) return '<div class="rute-qr">' + kodeSvg(k) + "</div>";
     if (/tæpp/i.test(r.tekst)) return kortTegning(1);
     var trykk = /Trykk på \*\*([^*]+)\*\*/.exec(r.tekst);
     var knapp = trykk && MENYREKKEFOLGE.filter(function (id) { var m = APPKNAPPER[id].merke; return m === trykk[1] || m.split(" ")[0] === trykk[1]; })[0];

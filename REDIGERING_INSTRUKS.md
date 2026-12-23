@@ -11,8 +11,14 @@ Google Sheets er både database og logg. Hver lagring legger til én rad per tek
 (tidspunkt, navn, side, tekst-id og innhold). Ingenting overskrives, så alle tidligere versjoner kan
 hentes fram igjen.
 
-Tekstene står i arket i samme format som i `content/kurs.js`: `**fet**` gir fet skrift, og punktlister
-har ett punkt per linje. Tekster som ingen har endret, står ikke i arket. Da gjelder teksten i `kurs.js`.
+Tekstene står i arket i samme format som i `content/kurs.js`: `**fet**` gir fet skrift, punktlister
+har ett punkt per linje, og vanlige tekster kan ha linjeskift (ny linje i cellen). Tekster som ingen har
+endret, står ikke i arket. Da gjelder teksten i `kurs.js`.
+
+> **V6 (23.12.2026):** Alle endringene fra første redigeringsrunde er skrevet inn i `content/kurs.js`.
+> Den gamle fanen heter nå **Tekster før V6** og er bare arkiv. Kurset leser den ikke, og tekst-id-ene
+> der gjelder den gamle rekkefølgen. Fanen **Tekster** startet tom for V6. Kopi av den gamle fanen:
+> `Endringer/tekster-ark-for-V6-2026-12-23.json`.
 
 ---
 
@@ -67,7 +73,8 @@ Denne teksten kan sendes til fagekspertene:
 > 1. Åpne lenken. Nede til høyre er en bryter mellom **Lesemodus** og **Redigeringsmodus**.
 > 2. Slå på **Redigeringsmodus**. Alle tekster du kan endre, får en stiplet ramme. Tomme rammer er
 >    felt som ikke er i bruk. Skriv i dem for å legge til tekst, for eksempel et tips eller punkter.
-> 3. Klikk i en tekst og skriv. Knappen **B** under teksten gir fet skrift (eller Ctrl+B).
+> 3. Klikk i en tekst og skriv. Knappen **B** under teksten gir fet skrift (eller Ctrl+B). Enter gir
+>    ny linje (i punktlister: nytt punkt). Skriv linjeskift slik, ikke med tegn som # eller [linjeskift].
 > 4. I punktlister er hver linje ett punkt. Trykk Enter for et nytt punkt.
 > 5. Skriv navnet ditt i feltet **Ditt navn** (bare første gang), og trykk **Lagre endringer**
 >    (eller Ctrl+S). Du kan bla i kurset med «Neste» og «Tilbake» før du lagrer. Endringene blir med.
@@ -162,3 +169,13 @@ slutt, eller flytt radene i arket (kolonnen Tekst-id) samtidig. Endrer du modul-
 tekstene med. Tekster i arket som kurset ikke finner, står i nettleserens konsoll.
 
 Når du endrer en tekst i `kurs.js` som også er endret i arket, gjelder teksten i arket.
+
+### Ny versjon av kurset (som V6)
+
+Når tekstene fra arket er skrevet inn i `kurs.js`, eller steg og rader er flyttet, må arket starte på
+nytt. Ellers legger de gamle tekstene seg over de nye, og på feil sted.
+
+1. Hent tekstene til arkivet (`python scripts/pakk-scorm.py` lager `dist/tekster-eksport.json`).
+2. Gi fanen **Tekster** et nytt navn i regnearket, for eksempel «Tekster før V7». Ikke slett den.
+3. Skriptet lager en ny, tom fane **Tekster** neste gang siden lastes. Apps Script trenger ingen endring.
+4. Push den nye versjonen til GitHub.
